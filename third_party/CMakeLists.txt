@@ -1,25 +1,37 @@
 cmake_minimum_required(VERSION 3.10)
-project(opynsim-dependencies)
-
-# -------------- gather user-facing build cache vars ---------------- #
-
-set(OPYNDEPS_BUILD_OSC_TRANSITIVE_DEPS ON CACHE BOOL "enable building opensim-creator's transitive dependencies")
-set(OPYNDEPS_BUILD_CATCH2 ON CACHE BOOL "enable building + installing Catch2 test library (legacy, for OpenSim)")
-# no nanobind: it's used via `add_submodule`
-# no opensim-creator: it's used via `add_submodule`
-set(OPYNDEPS_BUILD_ROBIN_MAP ON CACHE BOOL "enable building robin map from source (used by nanobind)")
-set(OPYNDEPS_BUILD_ALWAYS OFF CACHE BOOL "set BUILD_ALWAYS on all dependency targets, useful when editing dependencies")
-
-set(CMAKE_POSITION_INDEPENDENT_CODE ON)  # required for `opynsim`, which builds as a shared object
+project(opinesim-dependencies)
 
 include(ExternalProject)  # ExternalProject_Add
 include(GNUInstallDirs)  # CMAKE_INSTALL_LIBDIR
 
-# setup `OPYNDEPS_DEPENDENCY_CMAKE_ARGS`
+if(APPLE)
+    set(OPINEDEPS_BUILD_OPENBLAS_DEFAULT OFF)  # Accelerate framework includes BLAS+LAPACK
+else()
+    set(OPINEDEPS_BUILD_OPENBLAS_DEFAULT ON)
+endif()
+
+option(OPINEDEPS_BUILD_CATCH2     "Build Catch2"     ON)
+option(OPINEDEPS_BUILD_GOOGLETEST "Build googletest" ON)
+option(OPINEDEPS_BUILD_OPENBLAS   "Build OpenBLAS"   ${OPINEDEPS_BUILD_OPENBLAS_DEFAULT})
+
+# set OPINEDEPS_BUILD_ALWAYS
+if(TRUE)
+    set(OPINEDEPS_BUILD_ALWAYS_DOCS "set BUILD_ALWAYS on all dependency targets, useful when editing dependencies")
+    if(DEFINED ENV{OPINEDEPS_BUILD_ALWAYS})
+        set(OPINEDEPS_BUILD_ALWAYS "$ENV{OPINEDEPS_BUILD_ALWAYS}" CACHE BOOL "${OPINEDEPS_BUILD_ALWAYS_DOCS}" FORCE)
+    else()
+        set(OPINEDEPS_BUILD_ALWAYS OFF CACHE BOOL "${OPINEDEPS_BUILD_ALWAYS_DOCS}")
+    endif()
+    unset(OPINEDEPS_BUILD_ALWAYS_DOCS)
+endif()
+
+set(OPINEDEPS_BUILD_ALWAYS OFF CACHE BOOL "set BUILD_ALWAYS on all dependency targets, useful when editing dependencies")
+
+# setup `OPINEDEPS_DEPENDENCY_CMAKE_ARGS`
 #
 # these are cache args that should be forwarded to external dependency projects
 if(TRUE)
-    set(OPYNDEPS_FORWARDED_VARS
+    set(OPINEDEPS_FORWARDED_VARS
 
         CMAKE_CXX_COMPILER
         CMAKE_C_COMPILER
@@ -43,34 +55,45 @@ if(TRUE)
         CMAKE_OSX_ARCHITECTURES
         CMAKE_POSITION_INDEPENDENT_CODE
     )
-    foreach(OPYNDEPS_FORWARDED_VAR IN LISTS OPYNDEPS_FORWARDED_VARS)
-        if (DEFINED ${OPYNDEPS_FORWARDED_VAR})
-            list(APPEND OPYNDEPS_DEPENDENCY_CMAKE_ARGS -D${OPYNDEPS_FORWARDED_VAR}:STRING=${${OPYNDEPS_FORWARDED_VAR}})
+    foreach(OPINEDEPS_FORWARDED_VAR IN LISTS OPINEDEPS_FORWARDED_VARS)
+        if (DEFINED ${OPINEDEPS_FORWARDED_VAR})
+            list(APPEND OPINEDEPS_DEPENDENCY_CMAKE_ARGS -D${OPINEDEPS_FORWARDED_VAR}:STRING=${${OPINEDEPS_FORWARDED_VAR}})
         endif()
     endforeach()
-    unset(OPYNDEPS_FORWARDED_VARS)
+    unset(OPINEDEPS_FORWARDED_VARS)
 endif()
 
-if(${OPYNDEPS_BUILD_OSC_TRANSITIVE_DEPS})
-    set(OSCDEPS_BUILD_LIBOSIM OFF CACHE BOOL "Build libosim, which is a redundant copy of opynsim (for now)")
-    set(OSCDEPS_BUILD_SPDLOG  OFF CACHE BOOL "Build spdlog, which is unused by libopynsim")
-    add_subdirectory(opensim-creator/third_party)
-endif()
-
-if(${OPYNDEPS_BUILD_CATCH2})
+if(OPINEDEPS_BUILD_CATCH2)
     ExternalProject_Add(Catch2
         SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/Catch2
-        BUILD_ALWAYS ${OPYNDEPS_BUILD_ALWAYS}
+        BUILD_ALWAYS ${OPINEDEPS_BUILD_ALWAYS}
         CMAKE_CACHE_ARGS
-            ${OPYNDEPS_DEPENDENCY_CMAKE_ARGS}
+            ${OPINEDEPS_DEPENDENCY_CMAKE_ARGS}
     )
 endif()
 
-if(${OPYNDEPS_BUILD_ROBIN_MAP})
-    ExternalProject_Add(robin-map
-        SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/robin-map
-        BUILD_ALWAYS ${OPYNDEPS_BUILD_ALWAYS}
+if(OPINEDEPS_BUILD_GOOGLETEST)
+    ExternalProject_Add(googletest
+        SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/googletest
+        BUILD_ALWAYS ${OPINEDEPS_BUILD_ALWAYS}
         CMAKE_CACHE_ARGS
-            ${OPYNDEPS_DEPENDENCY_CMAKE_ARGS}
+            ${OPINEDEPS_DEPENDENCY_CMAKE_ARGS}
+            -DBUILD_GMOCK:BOOL=OFF
+            -Dgtest_force_shared_crt:BOOL=ON  # uses a shared runtime lib
     )
 endif()
+
+if(OPINEDEPS_BUILD_OPENBLAS)
+    ExternalProject_Add(OpenBLAS
+        SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/OpenBLAS
+        BUILD_ALWAYS ${OPINEDEPS_BUILD_ALWAYS}
+        CMAKE_CACHE_ARGS
+            ${OPINEDEPS_DEPENDENCY_CMAKE_ARGS}
+            -DC_LAPACK:BOOL=ON
+            -DBUILD_STATIC_LIBS:BOOL=ON
+            -DNOFORTRAN:STRING="1"
+            -DBUILD_TESTING:BOOL=OFF
+            -BUILD_LAPACK_DEPRECATED:BOOL=OFF
+    )
+endif()
+

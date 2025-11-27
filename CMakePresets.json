@@ -1,0 +1,177 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "OpineSim_Development",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/Development",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_PREFIX_PATH": "${sourceDir}/build/third_party/Development/install"
+            }
+        },
+        {
+            "name": "OpineSim_ErrorCheck",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/ErrorCheck",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_PREFIX_PATH": "${sourceDir}/build/third_party/ErrorCheck/install",
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_CXX_CLANG_TIDY": "clang-tidy"
+            }
+        },
+        {
+            "name": "OpineSim_RelWithDebInfo",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/RelWithDebInfo",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+                "CMAKE_PREFIX_PATH": "${sourceDir}/build/third_party/RelWithDebInfo/install"
+            }
+        },
+        {
+            "name": "OpineSim_Release",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/Release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_PREFIX_PATH": "${sourceDir}/build/third_party/Release/install"
+            }
+        },
+        {
+            "name": "OpineSim_Release-MacOS-amd64",
+            "inherits": "OpineSim_Release",
+            "generator": "Ninja",
+            "cacheVariables": {
+                "CMAKE_OSX_ARCHITECTURES": "amd64",
+                "CMAKE_OSX_DEPLOYMENT_TARGET": "14.5",
+                "CMAKE_OSX_SYSROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX14.5.sdk/"
+            }
+        },
+        {
+            "name": "OpineSim_Release-MacOS-arm64",
+            "inherits": "OpineSim_Release",
+            "generator": "Ninja",
+            "cacheVariables": {
+                "CMAKE_OSX_ARCHITECTURES": "arm64",
+                "CMAKE_OSX_DEPLOYMENT_TARGET": "14.5",
+                "CMAKE_OSX_SYSROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX14.5.sdk/"
+            }
+        }
+    ],
+    "buildPresets": [
+        { "name": "OpineSim_Development",         "configurePreset": "OpineSim_Development" },
+        { "name": "OpineSim_ErrorCheck",          "configurePreset": "OpineSim_ErrorCheck" },
+        { "name": "OpineSim_RelWithDebInfo",      "configurePreset": "OpineSim_RelWithDebInfo" },
+        { "name": "OpineSim_Release",             "configurePreset": "OpineSim_Release" },
+        { "name": "OpineSim_Release-MacOS-amd64", "configurePreset": "OpineSim_Release-MacOS-amd64" },
+        { "name": "OpineSim_Release-MacOS-arm64", "configurePreset": "OpineSim_Release-MacOS-arm64" }
+    ],
+    "testPresets": [
+        {
+            "name": "OpineSim_Development",
+            "configurePreset": "OpineSim_Development",
+            "output": {"outputOnFailure": true},
+            "execution": {"noTestsAction": "error"}
+        },
+        {
+            "name": "OpineSim_ErrorCheck",
+            "configurePreset": "OpineSim_ErrorCheck",
+            "output": {"outputOnFailure": true},
+            "execution": {"noTestsAction": "error"}
+        },
+        {
+            "name": "OpineSim_RelWithDebInfo",
+            "configurePreset": "OpineSim_RelWithDebInfo",
+            "output": {"outputOnFailure": true},
+            "execution": {"noTestsAction": "error"}
+        },
+        {
+            "name": "OpineSim_Release",
+            "configurePreset": "OpineSim_Release",
+            "output": {"outputOnFailure": true},
+            "execution": {"noTestsAction": "error"}
+        },
+        {
+            "name": "OpineSim_Release-MacOS-amd64",
+            "configurePreset": "OpineSim_Release-MacOS-amd64",
+            "output": {"outputOnFailure": true},
+            "execution": {"noTestsAction": "error"}
+        },
+        {
+            "name": "OpineSim_Release-MacOS-arm64",
+            "configurePreset": "OpineSim_Release-MacOS-arm64",
+            "output": {"outputOnFailure": true},
+            "execution": {"noTestsAction": "error"}
+        }
+    ],
+    "packagePresets": [
+        {
+            "name": "OpineSim_Release",
+            "configurePreset": "OpineSim_Release"
+        },
+        {
+            "name": "OpineSim_Release-MacOS-amd64",
+            "configurePreset": "OpineSim_Release-MacOS-amd64"
+        },
+        {
+            "name": "OpineSim_Release-MacOS-arm64",
+            "configurePreset": "OpineSim_Release-MacOS-arm64"
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "OpineSim_Development",
+            "steps": [
+                { "type": "configure", "name": "OpineSim_Development" },
+                { "type": "build", "name": "OpineSim_Development" },
+                { "type": "test", "name": "OpineSim_Development" }
+            ]
+        },
+        {
+            "name": "OpineSim_ErrorCheck",
+            "steps": [
+                { "type": "configure", "name": "OpineSim_ErrorCheck" },
+                { "type": "build", "name": "OpineSim_ErrorCheck" },
+                { "type": "test", "name": "OpineSim_ErrorCheck" }
+            ]
+        },
+        {
+            "name": "OpineSim_RelWithDebInfo",
+            "steps": [
+                { "type": "configure", "name": "OpineSim_RelWithDebInfo" },
+                { "type": "build", "name": "OpineSim_RelWithDebInfo" },
+                { "type": "test", "name": "OpineSim_RelWithDebInfo" }
+            ]
+        },
+        {
+            "name": "OpineSim_Release",
+            "steps": [
+                { "type": "configure", "name": "OpineSim_Release" },
+                { "type": "build", "name": "OpineSim_Release" },
+                { "type": "test", "name": "OpineSim_Release" },
+                { "type": "package", "name": "OpineSim_Release" }
+            ]
+        },
+        {
+            "name": "OpineSim_Release-MacOS-amd64",
+            "steps": [
+                { "type": "configure", "name": "OpineSim_Release-MacOS-amd64" },
+                { "type": "build", "name": "OpineSim_Release-MacOS-amd64" },
+                { "type": "test", "name": "OpineSim_Release-MacOS-amd64" },
+                { "type": "package", "name": "OpineSim_Release-MacOS-amd64" }
+            ]
+        },
+        {
+            "name": "OpineSim_Release-MacOS-arm64",
+            "steps": [
+                { "type": "configure", "name": "OpineSim_Release-MacOS-arm64" },
+                { "type": "build", "name": "OpineSim_Release-MacOS-arm64" },
+                { "type": "test", "name": "OpineSim_Release-MacOS-arm64" },
+                { "type": "package", "name": "OpineSim_Release-MacOS-arm64" }
+            ]
+        }
+    ]
+}

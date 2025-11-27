@@ -1,0 +1,133 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "OpineSim_third-party_Development",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/../build/third_party/Development",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/../build/third_party/Development/install"
+            }
+        },
+        {
+            "name": "OpineSim_third-party_ErrorCheck",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/../build/third_party/ErrorCheck",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/../build/third_party/ErrorCheck/install",
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++"
+            }
+        },
+        {
+            "name": "OpineSim_third-party_RelWithDebInfo",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/../build/third_party/RelWithDebInfo",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/../build/third_party/RelWithDebInfo/install"
+            }
+        },
+        {
+            "name": "OpineSim_third-party_Release",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/../build/third_party/Release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/../build/third_party/Release/install"
+            }
+        },
+        {
+            "name": "OpineSim_third-party_Release-MacOS-amd64",
+            "inherits": "OpineSim_third-party_Release",
+            "generator": "Ninja",
+            "cacheVariables": {
+                "CMAKE_OSX_ARCHITECTURES": "amd64",
+                "CMAKE_OSX_DEPLOYMENT_TARGET": "14.5",
+                "CMAKE_OSX_SYSROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX14.5.sdk/"
+            }
+        },
+        {
+            "name": "OpineSim_third-party_Release-MacOS-arm64",
+            "inherits": "OpineSim_third-party_Release",
+            "generator": "Ninja",
+            "cacheVariables": {
+                "CMAKE_OSX_ARCHITECTURES": "arm64",
+                "CMAKE_OSX_DEPLOYMENT_TARGET": "14.5",
+                "CMAKE_OSX_SYSROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX14.5.sdk/"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "OpineSim_third-party_Development",
+            "configurePreset": "OpineSim_third-party_Development"
+        },
+        {
+            "name": "OpineSim_third-party_ErrorCheck",
+            "configurePreset": "OpineSim_third-party_ErrorCheck"
+        },
+        {
+            "name": "OpineSim_third-party_RelWithDebInfo",
+            "configurePreset": "OpineSim_third-party_RelWithDebInfo"
+        },
+        {
+            "name": "OpineSim_third-party_Release",
+            "configurePreset": "OpineSim_third-party_Release"
+        },
+        {
+            "name": "OpineSim_third-party_Release-MacOS-amd64",
+            "configurePreset": "OpineSim_third-party_Release-MacOS-amd64"
+        },
+        {
+            "name": "OpineSim_third-party_Release-MacOS-arm64",
+            "configurePreset": "OpineSim_third-party_Release-MacOS-arm64"
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "OpineSim_third-party_Development",
+            "steps": [
+                { "type": "configure", "name": "OpineSim_third-party_Development" },
+                { "type": "build",     "name": "OpineSim_third-party_Development" }
+            ]
+        },
+        {
+            "name": "OpineSim_third-party_ErrorCheck",
+            "steps": [
+                { "type": "configure", "name": "OpineSim_third-party_ErrorCheck" },
+                { "type": "build",     "name": "OpineSim_third-party_ErrorCheck" }
+            ]
+        },
+        {
+            "name": "OpineSim_third-party_RelWithDebInfo",
+            "steps": [
+                { "type": "configure", "name": "OpineSim_third-party_RelWithDebInfo" },
+                { "type": "build",     "name": "OpineSim_third-party_RelWithDebInfo" }
+            ]
+        },
+        {
+            "name": "OpineSim_third-party_Release",
+            "steps": [
+                { "type": "configure", "name": "OpineSim_third-party_Release" },
+                { "type": "build",     "name": "OpineSim_third-party_Release" }
+            ]
+        },
+        {
+            "name": "OpineSim_third-party_Release-MacOS-amd64",
+            "steps": [
+                { "type": "configure", "name": "OpineSim_third-party_Release-MacOS-amd64" },
+                { "type": "build",     "name": "OpineSim_third-party_Release-MacOS-amd64" }
+            ]
+        },
+        {
+            "name": "OpineSim_third-party_Release-MacOS-arm64",
+            "steps": [
+                { "type": "configure", "name": "OpineSim_third-party_Release-MacOS-arm64" },
+                { "type": "build",     "name": "OpineSim_third-party_Release-MacOS-arm64" }
+            ]
+        }
+    ]
+}
