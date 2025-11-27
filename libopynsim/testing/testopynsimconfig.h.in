@@ -1,0 +1,12 @@
+#pragma once
+
+#include <filesystem>
+
+namespace opyn::testing
+{
+    const std::filesystem::path& resources_dir()
+    {
+        static const std::filesystem::path s_dir{"@CMAKE_CURRENT_SOURCE_DIR@"};
+        return s_dir;
+    }
+}
