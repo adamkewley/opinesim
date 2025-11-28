@@ -1,5 +1,28 @@
+include(GNUInstallDirs) # CMAKE_INSTALL_LIBDIR, _INCLUDEDIR, etc.
+
 option(BUILD_TESTING "enable/disable building test suites" ON)
 
+# BLAS/LAPACK: prefer using OpenBLAS if it has been installed
+# on the `CMAKE_PREFIX_PATH`, because the caller _probably_
+# wants the build to use that
+foreach(_prefix IN LISTS CMAKE_PREFIX_PATH)
+    if(EXISTS "${_prefix}/${CMAKE_INSTALL_LIBDIR}/cmake/OpenBLAS/OpenBLASConfig.cmake")
+        find_package(OpenBLAS REQUIRED CONFIG)
+
+        # Alias FindBLAS/FindLAPACK targets
+        add_library(BLAS::BLAS INTERFACE IMPORTED)
+        add_library(LAPACK::LAPACK INTERFACE IMPORTED)
+        set_target_properties(BLAS::BLAS PROPERTIES INTERFACE_LINK_LIBRARIES OpenBLAS::OpenBLAS)
+        set_target_properties(LAPACK::LAPACK PROPERTIES INTERFACE_LINK_LIBRARIES OpenBLAS::OpenBLAS)
+
+        break()
+    endif()
+endforeach()
+if(NOT OpenBLAS_FOUND)
+    # Fall back to system-provided BLAS/LAPACK
+    find_package(BLAS    REQUIRED)
+    find_package(LAPACK  REQUIRED)
+endif()
 find_package(LAPACK REQUIRED)
 find_package(BLAS REQUIRED)
 
@@ -36,7 +59,6 @@ endif()
 
 # Installation
 if(TRUE)
-    include(GNUInstallDirs)             # CMAKE_INSTALL_LIBDIR, _INCLUDEDIR, etc.
     include(CMakePackageConfigHelpers)  # configure_package_config_file
 
     # Install generated `opinesimconfig.h`
