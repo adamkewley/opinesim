@@ -1,4 +1,4 @@
-#include "opynsim_test_helpers.h"
+#include "opinesim_test_helpers.h"
 
 #include <algorithm>
 #include <cmath>
