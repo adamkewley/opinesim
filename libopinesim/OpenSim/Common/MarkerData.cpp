@@ -29,7 +29,7 @@
 #include <OpenSim/Common/STOFileAdapter.h>
 #include <OpenSim/Common/Storage.h>
 
-#include <libopinesim/testing/OpenSim/auxiliaryTestFunctions.h>
+#include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 
 #include <cfloat>
 #include <cmath>

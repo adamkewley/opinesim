@@ -25,7 +25,7 @@
 #include <OpenSim/Common/STOFileAdapter.h>
 
 #include <catch2/catch_all.hpp>
-#include <libopinesim/testing/OpenSim/auxiliaryTestFunctions.h>
+#include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 
 #include <fstream>
 

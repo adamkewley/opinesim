@@ -12,7 +12,7 @@ configure_file(
 
 # Create the `opinesim` library target
 file(GLOB_RECURSE LIBOPINESIM_SOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} "*.c*")  # glob all C/C++ files...
-list(FILTER LIBOPINESIM_SOURCES EXCLUDE REGEX "(testing|tests.cpp$)")               # ... but exclude the testing directory/files (handled below)
+list(FILTER LIBOPINESIM_SOURCES EXCLUDE REGEX "tests")                              # ... but exclude the testing directory/files (handled below)
 add_library(opinesim STATIC ${LIBOPINESIM_SOURCES})
 unset(LIBOPINESIM_SOURCES)
 
@@ -30,8 +30,8 @@ set_target_properties(opinesim PROPERTIES
 )
 target_link_libraries(opinesim PUBLIC BLAS::BLAS LAPACK::LAPACK)
 
-if(${BUILD_TESTING})
-    add_subdirectory(testing)
+if(BUILD_TESTING)
+    add_subdirectory(tests)
 endif()
 
 # Installation
@@ -54,7 +54,6 @@ if(TRUE)
         COMPONENT opinesim-cpp
         FILES_MATCHING PATTERN "*.h"
         PATTERN "tests" EXCLUDE
-        PATTERN "testing" EXCLUDE
         PATTERN "cmake" EXCLUDE
     )
 

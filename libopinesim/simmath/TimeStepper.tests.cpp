@@ -21,7 +21,7 @@
  * limitations under the License.                                             *
  * -------------------------------------------------------------------------- */
 
-#include <testing/simmath/PendulumSystem.h>
+#include <libopinesim/tests/simmath/PendulumSystem.h>
 #include <SimTKcommon/internal/EventReporter.h>
 #include <simmath/RungeKuttaMersonIntegrator.h>
 #include <SimTKcommon/internal/EventHandler.h>

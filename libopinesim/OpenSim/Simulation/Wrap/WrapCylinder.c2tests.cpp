@@ -24,7 +24,7 @@
 #include <OpenSim/Simulation/Wrap/WrapCylinder.h>
 #include <OpenSim/Simulation/Model/Model.h>
 
-#include <libopinesim/testing/OpenSim/auxiliaryTestFunctions.h>
+#include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 #include <catch2/catch_all.hpp>
 
 #include <cmath>

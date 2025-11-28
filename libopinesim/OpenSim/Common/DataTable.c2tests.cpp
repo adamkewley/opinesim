@@ -30,7 +30,7 @@
 #include <OpenSim/Common/TimeSeriesTable.h>
 
 #include <catch2/catch_all.hpp>
-#include <libopinesim/testing/OpenSim/auxiliaryTestFunctions.h>
+#include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 #include <libopinesim/extensions/NonUniqueLabels.h>
 
 #include <iostream>

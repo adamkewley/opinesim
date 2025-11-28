@@ -23,7 +23,7 @@
 
 #include "RungeKutta3Integrator.h"
 
-#include <testing/simmath/IntegratorTestFramework.h>
+#include <libopinesim/tests/simmath/IntegratorTestFramework.h>
 
 #include <gtest/gtest.h>
 

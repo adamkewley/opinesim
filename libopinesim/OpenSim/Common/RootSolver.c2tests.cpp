@@ -39,8 +39,8 @@
 #include <OpenSim/Common/Storage.h>
 
 #include <catch2/catch_all.hpp>
-#include <libopinesim/testing/OpenSim/auxiliaryTestFunctions.h>
-#include <libopinesim/testing/OpenSim/ExampleVectorFunctionUncoupledNxN.h>
+#include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
+#include <libopinesim/tests/OpenSim/ExampleVectorFunctionUncoupledNxN.h>
 
 #include <cmath>
 #include <iostream>

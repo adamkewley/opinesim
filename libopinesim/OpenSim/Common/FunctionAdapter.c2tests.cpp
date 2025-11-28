@@ -25,7 +25,7 @@
 #include <OpenSim/Common/PiecewiseLinearFunction.h>
 
 #include <catch2/catch_all.hpp>
-#include <libopinesim/testing/OpenSim/auxiliaryTestFunctions.h>
+#include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 
 using namespace OpenSim;
 using namespace std;

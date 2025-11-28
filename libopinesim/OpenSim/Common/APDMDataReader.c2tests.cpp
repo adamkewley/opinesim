@@ -24,7 +24,7 @@
 
 #include <OpenSim/Common/DataAdapter.h>
 #include <OpenSim/Common/STOFileAdapter.h>
-#include <libopinesim/testing/OpenSim/auxiliaryTestFunctions.h>
+#include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 
 #include <catch2/catch_all.hpp>
 #include <libopinesim/opynsim.h>

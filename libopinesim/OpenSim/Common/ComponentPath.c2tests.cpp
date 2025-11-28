@@ -23,7 +23,7 @@
 
 #include "ComponentPath.h"
 
-#include <libopinesim/testing/OpenSim/auxiliaryTestFunctions.h>
+#include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 
 #include <catch2/catch_all.hpp>
 

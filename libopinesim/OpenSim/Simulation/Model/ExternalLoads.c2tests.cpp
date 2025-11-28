@@ -32,7 +32,7 @@
 
 #include <catch2/catch_all.hpp>
 #include <libopinesim/opynsim.h>
-#include <libopinesim/testing/OpenSim/auxiliaryTestFunctions.h>
+#include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 
 #include <iostream>
 

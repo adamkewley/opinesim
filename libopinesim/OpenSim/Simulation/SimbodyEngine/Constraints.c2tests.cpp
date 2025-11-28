@@ -65,7 +65,7 @@
 
 #include <catch2/catch_all.hpp>
 #include <libopinesim/opynsim.h>
-#include <libopinesim/testing/OpenSim/auxiliaryTestFunctions.h>
+#include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 #include <simbody/internal/Constraint.h>
 #include <simbody/internal/Constraint_Ball.h>
 #include <simbody/internal/Constraint_PointInPlane.h>

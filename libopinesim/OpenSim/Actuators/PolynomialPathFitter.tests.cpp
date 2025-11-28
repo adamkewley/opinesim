@@ -29,7 +29,7 @@
 
 #include <gtest/gtest.h>
 #include <libopinesim/opynsim.h>
-#include <libopinesim/testing/opynsim_test_helpers.h>
+#include <libopinesim/tests/opynsim_test_helpers.h>
 #include <SimTKcommon/Testing.h>
 
 using namespace OpenSim;

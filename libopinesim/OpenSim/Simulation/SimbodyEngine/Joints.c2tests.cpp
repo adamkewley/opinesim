@@ -43,7 +43,7 @@
 //
 //=============================================================================
 
-#include <libopinesim/testing/OpenSim/auxiliaryTestFunctions.h>
+#include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 #include <OpenSim/Common/Constant.h>
 #include <OpenSim/Common/FunctionAdapter.h>
 #include <OpenSim/Common/LinearFunction.h>
@@ -67,7 +67,7 @@
 #include <OpenSim/Simulation/SimbodyEngine/UniversalJoint.h>
 #include <OpenSim/Simulation/SimbodyEngine/WeldConstraint.h>
 #include <OpenSim/Simulation/SimbodyEngine/WeldJoint.h>
-#include <libopinesim/testing/OpenSim/SimulationComponentsForTesting.h>
+#include <libopinesim/tests/OpenSim/SimulationComponentsForTesting.h>
 #include <simmath/RungeKuttaFeldbergIntegrator.h>
 #include <simmath/TimeStepper.h>
 #include <simbody/internal/MobilizedBody_Ball.h>

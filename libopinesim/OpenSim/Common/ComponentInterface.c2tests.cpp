@@ -32,7 +32,7 @@
 #include <catch2/catch_all.hpp>
 #include <libopinesim/extensions/ConsoleReporter.h>
 #include <libopinesim/opynsim.h>
-#include <libopinesim/testing/OpenSim/auxiliaryTestFunctions.h>
+#include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 #include <simbody/internal/Force.h>
 #include <simbody/internal/GeneralForceSubsystem.h>
 #include <simbody/internal/MobilizedBody_Ground.h>
