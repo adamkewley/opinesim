@@ -30,7 +30,7 @@
 #include "MuscleFixedWidthPennationModel.h"
 
 #include <gtest/gtest.h>
-#include <libopinesim/opynsim.h>
+#include <libopinesim/opinesim_init.h>
 #include <SimTKcommon/internal/Function.h>
 #include <SimTKcommon/internal/VectorMath.h>
 #include <SimTKcommon/Testing.h>

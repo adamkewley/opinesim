@@ -31,7 +31,7 @@
 #include <SimTKcommon/Testing.h>
 
 #include <gtest/gtest.h>
-#include <libopinesim/opynsim.h>
+#include <libopinesim/opinesim_init.h>
 
 #include <ctime>
 #include <string>

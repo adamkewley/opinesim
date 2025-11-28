@@ -26,7 +26,7 @@
 #include <OpenSim/Common/Logger.h>
 
 #include <gtest/gtest.h>
-#include <libopinesim/opynsim.h>
+#include <libopinesim/opinesim_init.h>
 #include <simmath/Geometry/SplineFitter.h>
 #include <simmath/RungeKuttaMersonIntegrator.h>
 #include <SimTKcommon/internal/SystemGuts.h>

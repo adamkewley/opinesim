@@ -43,7 +43,7 @@
 #include "SimulationComponentsForTesting.h"
 
 #include <catch2/catch_all.hpp>
-#include <libopinesim/opynsim.h>
+#include <libopinesim/opinesim_init.h>
 
 using namespace OpenSim;
 using namespace std;

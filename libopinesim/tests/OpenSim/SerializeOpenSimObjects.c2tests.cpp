@@ -25,7 +25,7 @@
 #include <OpenSim/Simulation/Model/FunctionBasedPath.h>
 
 #include <catch2/catch_all.hpp>
-#include <libopinesim/opynsim.h>
+#include <libopinesim/opinesim_init.h>
 #include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 
 using namespace OpenSim;

@@ -30,7 +30,7 @@
 #include <OpenSim/Simulation/Model/Model.h>
 
 #include <catch2/catch_all.hpp>
-#include <libopinesim/opynsim.h>
+#include <libopinesim/opinesim_init.h>
 #include <simmath/Optimizer.h>
 
 #include <ctime>  // clock(), clock_t, CLOCKS_PER_SEC

@@ -29,7 +29,7 @@
 #include <OpenSim/Simulation/StatesTrajectoryReporter.h>
 
 #include <gtest/gtest.h>
-#include <libopinesim/opynsim.h>
+#include <libopinesim/opinesim_init.h>
 #include <libopinesim/tests/opynsim_test_helpers.h>
 
 using namespace OpenSim;

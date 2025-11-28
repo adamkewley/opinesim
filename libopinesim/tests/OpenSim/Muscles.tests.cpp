@@ -56,7 +56,7 @@
 #include <OpenSim/Simulation/StatesTrajectory.h>
 #include <OpenSim/Common/Logger.h>
 
-#include <libopinesim/opynsim.h>
+#include <libopinesim/opinesim_init.h>
 #include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 #include <libopinesim/tests/OpenSim/auxiliaryTestMuscleFunctions.h>
 

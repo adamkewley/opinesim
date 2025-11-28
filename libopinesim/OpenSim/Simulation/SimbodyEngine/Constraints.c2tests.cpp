@@ -64,7 +64,7 @@
 #include <OpenSim/Simulation/SimbodyEngine/WeldConstraint.h>
 
 #include <catch2/catch_all.hpp>
-#include <libopinesim/opynsim.h>
+#include <libopinesim/opinesim_init.h>
 #include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 #include <simbody/internal/Constraint.h>
 #include <simbody/internal/Constraint_Ball.h>

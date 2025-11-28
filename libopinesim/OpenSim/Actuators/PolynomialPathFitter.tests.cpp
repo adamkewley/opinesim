@@ -28,7 +28,7 @@
 #include <OpenSim/Simulation/SimbodyEngine/SliderJoint.h>
 
 #include <gtest/gtest.h>
-#include <libopinesim/opynsim.h>
+#include <libopinesim/opinesim_init.h>
 #include <libopinesim/tests/opynsim_test_helpers.h>
 #include <SimTKcommon/Testing.h>
 

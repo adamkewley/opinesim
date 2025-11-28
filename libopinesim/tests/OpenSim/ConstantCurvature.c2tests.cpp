@@ -36,7 +36,7 @@
 #include <libopinesim/extensions/ConsoleReporter.h>
 #include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 #include <catch2/catch_all.hpp>
-#include <libopinesim/opynsim.h>
+#include <libopinesim/opinesim_init.h>
 
 #include <string>
 

@@ -32,7 +32,7 @@
 
 #include <catch2/catch_all.hpp>
 #include <libopinesim/extensions/StringLogSink.h>
-#include <libopinesim/opynsim.h>
+#include <libopinesim/opinesim_init.h>
 #include <libopinesim/extensions/ConsoleReporter.h>
 
 using namespace std;

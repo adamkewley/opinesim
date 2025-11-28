@@ -1,4 +1,4 @@
-#include "opynsim.h"
+#include "opinesim_init.h"
 
 #include <libopinesim/ThirdPartyPlugins/RegisterTypes_osimPlugin.h>
 

@@ -35,7 +35,7 @@
 
 #include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
 #include <catch2/catch_all.hpp>
-#include <libopinesim/opynsim.h>
+#include <libopinesim/opinesim_init.h>
 
 // This allows us to use OpenSim functions, classes, etc., without having to
 // prefix the names of those things with "OpenSim::".
