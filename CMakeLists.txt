@@ -12,4 +12,4 @@ if (BUILD_TESTING)
     enable_testing()
 endif()
 
-add_subdirectory(libopinesim SYSTEM)
+add_subdirectory(libopinesim)

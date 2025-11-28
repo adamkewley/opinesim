@@ -26,44 +26,44 @@ endif()
 file(GLOB_RECURSE OPYN_TEST_HELPER_SOURCES *.cpp)
 list(FILTER OPYN_TEST_HELPER_SOURCES EXCLUDE REGEX "tests.cpp$")
 
-# Build all googletest tests (`*.tests.cpp`) as `testopynsim`
+# Build all googletest tests (`*.tests.cpp`) as `testopinesim`
 if(TRUE)
     # Glob for all googletest files, which are always named `*.tests.cpp`
     file(GLOB_RECURSE OPYN_GOOGLETEST_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/../*.tests.cpp")
 
-    add_executable(testopynsim ${OPYN_GOOGLETEST_SOURCES} ${OPYN_TEST_HELPER_SOURCES})
-    set_target_properties(testopynsim PROPERTIES CXX_EXTENSIONS OFF)
-    target_compile_features(testopynsim PUBLIC cxx_std_20)
-    target_include_directories(testopynsim PRIVATE
+    add_executable(testopinesim ${OPYN_GOOGLETEST_SOURCES} ${OPYN_TEST_HELPER_SOURCES})
+    set_target_properties(testopinesim PROPERTIES CXX_EXTENSIONS OFF)
+    target_compile_features(testopinesim PUBLIC cxx_std_20)
+    target_include_directories(testopinesim PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/generated"  # so that `#include <libopinesim/testing/testopinesimconfig.h>` works
     )
-    target_link_libraries(testopynsim PRIVATE libopinesim GTest::gtest GTest::gtest_main)
+    target_link_libraries(testopinesim PRIVATE opinesim GTest::gtest GTest::gtest_main)
 
     # If requested, tell CMake (+IDEs) how to discover all googletests
-    if(${OPYN_DISCOVER_TESTS})
-        gtest_discover_tests(testopynsim DISCOVERY_TIMEOUT 30)
+    if(OPYN_DISCOVER_TESTS)
+        gtest_discover_tests(testopinesim DISCOVERY_TIMEOUT 30)
     endif()
 
     unset(OPYN_GOOGLETEST_SOURCES)
 endif()
 
-# Build all legacy OpenSim Catch2 tests (`*.c2tests.cpp`) as `testopynsim_catch2`
+# Build all legacy OpenSim Catch2 tests (`*.c2tests.cpp`) as `testopinesim_catch2`
 if(TRUE)
     # Glob for all Catch2 test files, which are always named `*.c2tests.cpp`
     file(GLOB_RECURSE OPYN_CATCH2TEST_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/../*.c2tests.cpp")
 
-    add_executable(testopynsim_catch2 ${OPYN_CATCH2TEST_SOURCES} ${OPYN_TEST_HELPER_SOURCES})
-    set_target_properties(testopynsim_catch2 PROPERTIES CXX_EXTENSIONS OFF)
-    target_compile_features(testopynsim_catch2 PUBLIC cxx_std_20)
-    target_include_directories(testopynsim_catch2 PRIVATE
+    add_executable(testopinesim_catch2 ${OPYN_CATCH2TEST_SOURCES} ${OPYN_TEST_HELPER_SOURCES})
+    set_target_properties(testopinesim_catch2 PROPERTIES CXX_EXTENSIONS OFF)
+    target_compile_features(testopinesim_catch2 PUBLIC cxx_std_20)
+    target_include_directories(testopinesim_catch2 PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/generated"  # so that `#include <libopinesim/testing/testopinesimconfig.h>` works
     )
-    target_link_libraries(testopynsim_catch2 PRIVATE libopinesim Catch2::Catch2WithMain)
+    target_link_libraries(testopinesim_catch2 PRIVATE opinesim Catch2::Catch2WithMain)
 
     # If requested, tell CMake (+IDEs) how to discover all Catch2 tests
-    if(${OPYN_DISCOVER_TESTS})
+    if(OPYN_DISCOVER_TESTS)
         include(Catch)
-        catch_discover_tests(testopynsim_catch2)
+        catch_discover_tests(testopinesim_catch2)
     endif()
 
     unset(OPYN_CATCH2TEST_SOURCES)
