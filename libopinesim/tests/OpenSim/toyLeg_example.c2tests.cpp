@@ -86,7 +86,7 @@ namespace
 
 TEST_CASE("CustomActuatorExample_Runs")
 {
-    opyn::init();
+    opine::init();
 
     // Create a new OpenSim model.
     Model osimModel;

@@ -72,7 +72,7 @@ namespace
 
 TEST(Actuators, torqueActuator)
 {
-    opyn::init();
+    opine::init();
 
     using namespace SimTK;
     // start timing
@@ -244,7 +244,7 @@ TEST(Actuators, torqueActuator)
 
 TEST(Actuators, ClutchedPathSpring)
 {
-    opyn::init();
+    opine::init();
 
     using namespace SimTK;
 
@@ -431,7 +431,7 @@ TEST(Actuators, ClutchedPathSpring)
 
 TEST(Actuators, McKibbenActuator)
 {
-    opyn::init();
+    opine::init();
 
     double pressure = 5 * 10e5; // 5 bars
     double num_turns = 1.5;     // 1.5 turns
@@ -515,7 +515,7 @@ TEST(Actuators, McKibbenActuator)
 */
 TEST(Actuators, BodyActuator)
 {
-    opyn::init();
+    opine::init();
 
     using namespace SimTK;
     // start timing
@@ -898,7 +898,7 @@ TEST(Actuators, Combination)
 // ActivationCoordinateActautor.
 TEST(Actuators, ActivationCoordinateActuator)
 {
-    opyn::init();
+    opine::init();
 
     Model model;
     auto* body = new Body("body", 1, SimTK::Vec3(0), SimTK::Inertia(1.0));

@@ -41,7 +41,7 @@ using namespace OpenSim;
 
 TEST_CASE("ReportersWithModel_ConsoleReporterLabels")
 {
-    opyn::init();
+    opine::init();
 
     // Create a model consisting of a falling ball.
     Model model;
@@ -93,7 +93,7 @@ TEST_CASE("ReportersWithModel_ConsoleReporterLabels")
 
 TEST_CASE("ReportersWithModel_TableReporterLabels")
 {
-    opyn::init();
+    opine::init();
 
     // Create a model consisting of a falling ball.
     Model model;

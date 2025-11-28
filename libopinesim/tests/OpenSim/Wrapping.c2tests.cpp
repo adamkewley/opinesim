@@ -154,7 +154,7 @@ namespace {
 }
 
 TEST_CASE("testWrapping_testWrapCylinder") {
-    opyn::init();
+    opine::init();
 
     const double r = 0.25;
     const double off = sqrt(2)*r-0.05;
@@ -234,7 +234,7 @@ TEST_CASE("testWrapping_testWrapCylinder") {
 }
 
 TEST_CASE("testWrapping_testShoulderWrapping") {
-    opyn::init();
+    opine::init();
 
     // Test the performance of multiple paths with wrapping in the
     // upper-extremity.
@@ -242,7 +242,7 @@ TEST_CASE("testWrapping_testShoulderWrapping") {
 }
 
 TEST_CASE("testWrapping_testWrapObjectUpdateFromXMLNode30515") {
-    opyn::init();
+    opine::init();
 
     // In XMLDocument version 30515, we converted VisibleObject, color and
     // display_preference properties to Appearance properties.
@@ -321,7 +321,7 @@ TEST_CASE("testWrapping_testWrapObjectScaleWithNoFrameDoesNotSegfault") {
 }
 
 TEST_CASE("testWrapping_testMuscleLengths") {
-    opyn::init();
+    opine::init();
 
     SECTION("Rajagopal2016, 18 muscles") {
         Model model("subject_walk_armless_18musc.osim");
@@ -362,7 +362,7 @@ TEST_CASE("testWrapping_testMuscleLengths") {
 }
 
 TEST_CASE("testWrapping_testFunctionBasedPath") {
-    opyn::init();
+    opine::init();
 
     const double q_x = 0.12;
     const double q_y = 0.34;

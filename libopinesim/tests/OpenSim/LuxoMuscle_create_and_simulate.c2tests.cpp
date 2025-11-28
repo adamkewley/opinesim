@@ -743,7 +743,7 @@ namespace
 
 TEST_CASE("ExampleLuxoMuscle_runs")
 {
-    opyn::init();
+    opine::init();
 
     bool showVisualizer = false;
 

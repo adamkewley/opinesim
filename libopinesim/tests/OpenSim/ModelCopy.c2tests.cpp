@@ -145,7 +145,7 @@ TEST_CASE("ModelCopy_CopyObjectProperty")
 
 TEST_CASE("ModelCopy_arm26")
 {
-    opyn::init();
+    opine::init();
 
     Model arm("arm26.osim");
     Model armAssigned;

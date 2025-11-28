@@ -2,7 +2,7 @@
 
 #include <string_view>
 
-namespace opyn
+namespace opine
 {
     enum class LogLevel {
         info,
@@ -10,16 +10,16 @@ namespace opyn
         NUM_OPTIONS,
     };
 
-    // Runtime configuration that can be given to `opyn::init` to change/monitor
+    // Runtime configuration that can be given to `opine::init` to change/monitor
     // its behavior.
     class InitConfiguration {
     public:
         virtual ~InitConfiguration() noexcept = default;
 
-        // Called when `opyn::init` wants to emit an informational log message.
+        // Called when `opine::init` wants to emit an informational log message.
         void log_info(std::string_view payload) { impl_log_message(payload, LogLevel::info); }
 
-        // Called when `opyn::init` wants to emit a warning log message.
+        // Called when `opine::init` wants to emit a warning log message.
         void log_warn(std::string_view payload) { impl_log_message(payload, LogLevel::warn); }
     private:
 
@@ -29,9 +29,9 @@ namespace opyn
         virtual void impl_log_message(std::string_view, LogLevel);
     };
 
-    // Globally initializes the `opyn` API with a default `InitConfiguration`.
+    // Globally initializes the `libopinesim` API with a default `InitConfiguration`.
     void init();
 
-    // Globally initializes the `opyn` API with the given `InitConfiguration`.
+    // Globally initializes the `libopinesim` API with the given `InitConfiguration`.
     void init(InitConfiguration&);
 }

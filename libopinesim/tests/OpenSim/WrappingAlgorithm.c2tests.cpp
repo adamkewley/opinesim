@@ -166,7 +166,7 @@ namespace
 
 TEST_CASE("WrappingAlgorithm")
 {
-    opyn::init();
+    opine::init();
 
     SimTK::Array_<std::string> failures;
 

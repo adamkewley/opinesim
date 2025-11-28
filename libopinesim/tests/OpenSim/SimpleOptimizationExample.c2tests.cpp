@@ -102,7 +102,7 @@ namespace
  */
 TEST_CASE("SimpleOptimizationExample_run")
 {
-    opyn::init();
+    opine::init();
 
     // Create a new OpenSim model
     // Similar to arm26 model but without wrapping surfaces for better performance

@@ -43,7 +43,7 @@ TEST_CASE("testStates")
 {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     //==========================================================================
     // Setup OpenSim model

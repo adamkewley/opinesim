@@ -76,7 +76,7 @@ TEST_CASE("SerializeOpenSimObjects_UnrecognizedTypes")
 
 TEST_CASE("SerializeOpenSimObjects_works")
 {
-    opyn::init();
+    opine::init();
 
     Model testModel = ModelFactory::createSlidingPointMass();
     srand((unsigned)time(0));

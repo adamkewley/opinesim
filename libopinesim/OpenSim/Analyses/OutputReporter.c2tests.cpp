@@ -258,7 +258,7 @@ void simulateMuscle(
 
 TEST_CASE("Output Reporter")
 {
-    opyn::init();
+    opine::init();
 
     Millard2012EquilibriumMuscle muscle("muscle",
         MaxIsometricForce0,

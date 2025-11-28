@@ -36,7 +36,7 @@ using namespace std;
 
 TEST_CASE("ModelInterface_ModelFinalizePropertiesAndConnections")
 {
-    opyn::init();
+    opine::init();
 
         Model model("arm26.osim");
 
@@ -137,7 +137,7 @@ TEST_CASE("ModelInterface_ModelFinalizePropertiesAndConnections")
 
 TEST_CASE("ModelInterface_ModelTopologyErrors")
 {
-    opyn::init();
+    opine::init();
 
     Model model("arm26.osim");
     model.initSystem();
@@ -231,7 +231,7 @@ TEST_CASE("ModelInterface_DoesNotSegfaultWithUnusualConnections")
     // an edge-case in which an unusual model graph (reproduced by
     // the code below) could cause it to segfault
 
-    opyn::init();
+    opine::init();
 
     try
     {

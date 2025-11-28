@@ -531,7 +531,7 @@ namespace
     {
         static const bool s_initialized = []()
         {
-            opyn::init();
+            opine::init();
 
             // ensure new types are globally registered for testing deserialization
             Object::registerType(Foo());

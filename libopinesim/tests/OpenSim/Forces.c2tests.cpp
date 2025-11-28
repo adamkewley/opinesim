@@ -124,7 +124,7 @@ namespace {
 TEST_CASE("testExpressionBasedCoordinateForce") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     double mass = 1;
     double stiffness = 10;
@@ -333,7 +333,7 @@ TEST_CASE("testExpressionBasedPointToPointForce") {
 TEST_CASE("testPathSpring") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     double mass = 1;
     double stiffness = 10;
@@ -452,7 +452,7 @@ TEST_CASE("testPathSpring") {
 TEST_CASE("testSpringMass") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     double mass = 1;
     double stiffness = 10;
@@ -554,7 +554,7 @@ TEST_CASE("testSpringMass") {
 TEST_CASE("testBushingForce") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     double mass = 1;
     double stiffness = 10;
@@ -676,7 +676,7 @@ TEST_CASE("testBushingForce") {
 TEST_CASE("testTwoFrameLinkerUpdateFromXMLNode") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     double mass = 1;
     double start_h = 0.5;
@@ -751,7 +751,7 @@ TEST_CASE("testTwoFrameLinkerUpdateFromXMLNode") {
 TEST_CASE("testFunctionBasedBushingForce") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     double mass = 1;
     double stiffness = 10;
@@ -860,7 +860,7 @@ TEST_CASE("testFunctionBasedBushingForce") {
 TEST_CASE("testExpressionBasedBushingForceTranslational") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     double mass = 1;
     double stiffness = 10;
@@ -1000,7 +1000,7 @@ TEST_CASE("testExpressionBasedBushingForceTranslational") {
 TEST_CASE("testExpressionBasedBushingForceRotational") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     double mass = 5;
     double stiffness = 2;
@@ -1160,7 +1160,7 @@ TEST_CASE("testExpressionBasedBushingForceRotational") {
 TEST_CASE("testElasticFoundation") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     double start_h = 0.5;
 
@@ -1243,7 +1243,7 @@ TEST_CASE("testElasticFoundation") {
 TEST_CASE("testHuntCrossleyForce") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     double start_h = 0.5;
 
@@ -1324,7 +1324,7 @@ TEST_CASE("testHuntCrossleyForce") {
 TEST_CASE("testSmoothSphereHalfSpaceForce") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     double start_h = 0.5;
 
@@ -1400,7 +1400,7 @@ TEST_CASE("testSmoothSphereHalfSpaceForce") {
 TEST_CASE("testCoordinateLimitForce") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     double mass = 1;
     double ball_radius = 0.25;
@@ -1550,7 +1550,7 @@ TEST_CASE("testCoordinateLimitForce") {
 TEST_CASE("testCoordinateLimitForceRotational") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     double mass = 1;
     double edge = 0.2;
@@ -1894,7 +1894,7 @@ TEST_CASE("testExternalForce") {
 }
 
 TEST_CASE("forces_testSerializeDeserialize") {
-    opyn::init();
+    opine::init();
 
     std::cout << "Test serialize & deserialize." << std::endl;
 
@@ -1991,7 +1991,7 @@ speeds.
 TEST_CASE("testBlankevoort1991Ligament") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     //=========================================================================
     // Test Setup 1

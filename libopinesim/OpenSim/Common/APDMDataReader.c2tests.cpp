@@ -33,7 +33,7 @@ using namespace OpenSim;
 
 TEST_CASE("APDMDataReader Behaves as Expected")
 {
-    opyn::init();
+    opine::init();
 
     APDMDataReaderSettings readerSettings;
     std::vector<std::string> imu_names{ "torso", "pelvis", "shank" };
@@ -101,7 +101,7 @@ TEST_CASE("APDMDataReader Behaves as Expected")
 
 TEST_CASE("APDMDataReader Behaves as Expected with Format=7")
 {
-    opyn::init();
+    opine::init();
 
     APDMDataReaderSettings readerSettings;
     std::vector<std::string> imu_names{ "imu1", "imu2", "imu4" };

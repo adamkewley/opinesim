@@ -264,7 +264,7 @@ namespace
 
 TEST_CASE("StatesTrajectory_PopulateTrajectoryAndStatesTrajectoryReporter")
 {
-    opyn::init();
+    opine::init();
 
     Model model("gait2354_simbody.osim");
 
@@ -339,7 +339,7 @@ TEST_CASE("StatesTrajectory_PopulateTrajectoryAndStatesTrajectoryReporter")
 
 TEST_CASE("StatesTrajectory_FrontBack")
 {
-    opyn::init();
+    opine::init();
 
     Model model("arm26.osim");
     const auto& state = model.initSystem();
@@ -354,7 +354,7 @@ TEST_CASE("StatesTrajectory_FrontBack")
 
 TEST_CASE("StatesTrajectory_FromStatesStorageGivesCorrectStates")
 {
-    opyn::init();
+    opine::init();
 
     const std::string statesStoFname{"gait2354_simbody_givescorrectstates.sto"};
     ::createStateStorageFile(statesStoFname);
@@ -456,7 +456,7 @@ TEST_CASE("StatesTrajectory_FromStatesStorageGivesCorrectStates")
 
 TEST_CASE("StatesTrajectory_FromStatesStorageUniqueColumnLabels")
 {
-    opyn::init();
+    opine::init();
 
     const std::string statesStoFname{"gait2354_simbody_uniquecolumnlabels.sto"};
     ::createStateStorageFile(statesStoFname);
@@ -491,7 +491,7 @@ TEST_CASE("StatesTrajectory_FromStatesStorageUniqueColumnLabels")
 
 TEST_CASE("StatesTrajectory_FromStatesStoragePre40CorrectStates")
 {
-    opyn::init();
+    opine::init();
 
     // This test is very similar to testFromStatesStorageGivesCorrectStates
     // TODO could avoid the duplicate function since getStateIndex handles
@@ -580,7 +580,7 @@ TEST_CASE("StatesTrajectory_FromStatesStoragePre40CorrectStates")
 
 TEST_CASE("StatesTrajectory_Copying")
 {
-    opyn::init();
+    opine::init();
 
     Model model("gait2354_simbody.osim");
     auto& state = model.initSystem();
@@ -617,7 +617,7 @@ TEST_CASE("StatesTrajectory_Copying")
 
 TEST_CASE("StatesTrajectory_AppendTimesAreNonDecreasing")
 {
-    opyn::init();
+    opine::init();
 
     Model model("gait2354_simbody.osim");
     auto& state = model.initSystem();
@@ -636,7 +636,7 @@ TEST_CASE("StatesTrajectory_AppendTimesAreNonDecreasing")
 
 TEST_CASE("StatesTrajectory_BoundsCheck")
 {
-    opyn::init();
+    opine::init();
 
     Model model("gait2354_simbody.osim");
     const auto& state = model.initSystem();
@@ -663,7 +663,7 @@ TEST_CASE("StatesTrajectory_BoundsCheck")
 
 TEST_CASE("StatesTrajectory_IntegrityChecks")
 {
-    opyn::init();
+    opine::init();
 
     Model arm26("arm26.osim");
     const auto& s26 = arm26.initSystem();
@@ -763,7 +763,7 @@ TEST_CASE("StatesTrajectory_IntegrityChecks")
 
 TEST_CASE("StatesTrajectory_Export")
 {
-    opyn::init();
+    opine::init();
 
     const std::string statesStoFname{"gait2354_simbody_exporttest.sto"};
     ::createStateStorageFile(statesStoFname);
@@ -815,13 +815,13 @@ TEST_CASE("StatesTrajectory_Export")
 
 TEST_CASE("StatesTrajectory_FromStatesStorageInconsistentModel_pre40StoFname")
 {
-    opyn::init();
+    opine::init();
     testFromStatesStorageInconsistentModel(pre40StoFname);
 }
 
 TEST_CASE("StatesTrajectory_FromStatesStorageInconsistentModel_statesStoFname")
 {
-    opyn::init();
+    opine::init();
 
     const std::string statesStoFname{"gait2354_simbody_inconsistent.sto"};
     // v4.0 states storage

@@ -2,7 +2,7 @@
 
 #include <filesystem>
 
-namespace opyn::testing
+namespace opine::testing
 {
     const std::filesystem::path& resources_dir()
     {

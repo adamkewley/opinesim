@@ -45,7 +45,7 @@ TEST(ActiveForceLengthCurve, works)
 {
     // DISABLED because there's something funny going on with the tolerances.
 
-    opyn::init();
+    opine::init();
 
     //cout <<"**************************************************"<<endl;
     cout <<"________________________________________________________"<<endl;
@@ -184,7 +184,7 @@ TEST(ActiveForceLengthCurve, works)
 
 TEST(ForceVelocityCurve, works)
 {
-    opyn::init();
+    opine::init();
 
     cout <<"________________________________________________________"<<endl;
     cout <<"1. Testing ForceVelocityCurve"<<endl;
@@ -327,7 +327,7 @@ TEST(ForceVelocityCurve, works)
 
 TEST(ForceVelocityInverseCurve, works)
 {
-    opyn::init();
+    opine::init();
 
     //cout <<"**************************************************"<<endl;
     cout <<"________________________________________________________"<<endl;
@@ -471,7 +471,7 @@ TEST(ForceVelocityInverseCurve, works)
 
 TEST(TendonForceLengthCurve, works)
 {
-    opyn::init();
+    opine::init();
 
     cout <<"________________________________________________________"<<endl;
     cout <<"1. Testing TendonForceLengthCurve"<<endl;
@@ -628,7 +628,7 @@ TEST(TendonForceLengthCurve, works)
 
 TEST(FiberForceLengthCurve, works)
 {
-    opyn::init();
+    opine::init();
 
     cout <<"________________________________________________________"<<endl;
     cout <<"1. Testing FiberForceLengthCurve"<<endl;
@@ -775,7 +775,7 @@ TEST(FiberForceLengthCurve, works)
 
 TEST(FiberCompressiveForceLengthCurve, works)
 {
-    opyn::init();
+    opine::init();
 
     cout <<"________________________________________________________"<<endl;
     cout <<"1. Testing FiberCompressiveForceLengthCurve"<<endl;
@@ -977,7 +977,7 @@ TEST(FiberCompressiveForceLengthCurve, works)
 
 TEST(FiberCompressiveForceCosPennationCurve, works)
 {
-    opyn::init();
+    opine::init();
 
     cout <<"________________________________________________________"<<endl;
     cout <<"1. Testing FiberCompressiveForceCosPennationCurve"<<endl;

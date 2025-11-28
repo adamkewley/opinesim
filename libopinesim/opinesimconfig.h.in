@@ -28,7 +28,7 @@
 #define SimTK_SIMBODY_PATCH_VERSION @PROJECT_VERSION_PATCH@
 
 // Legacy: These shut the compiler up, but aren't currently relevant because
-//         opynsim doesn't ship a separate `opensim-visualizer` binary.
+//         opinesim doesn't ship a separate `opensim-visualizer` binary.
 #define SIMBODY_VISUALIZER_INSTALL_DIR "some-bs-search-path"
 #define SIMBODY_VISUALIZER_REL_INSTALL_DIR "some-bs-search-path"
 #define SIMBODY_PATH_FROM_LIBDIR_TO_VIZ_DIR "some-bs-search-path"

@@ -179,7 +179,7 @@ namespace
  */
 TEST_CASE("OptimizationExample_Arm26_example")
 {
-    opyn::init();
+    opine::init();
 
     // Use Millard2012Equilibrium muscles with rigid tendons for better
     // performance.

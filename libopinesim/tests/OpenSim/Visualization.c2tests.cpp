@@ -478,7 +478,7 @@ namespace
 
 TEST_CASE("Visualization_works")
 {
-    opyn::init();
+    opine::init();
 
     Model testModel("BuiltinGeometry.osim");
     testVisModel(testModel, "vis_BuiltinGeometry.txt");

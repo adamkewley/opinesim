@@ -88,7 +88,7 @@ TEST_CASE("ExternalLoads")
 {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     Model model("Pendulum.osim");
     State &s = model.initSystem();
@@ -254,7 +254,7 @@ TEST_CASE("ExternalLoads Default Properties")
 {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     Model model("Pendulum.osim");
 
@@ -314,7 +314,7 @@ TEST_CASE("ExternalLoads Default Properties")
 // that cannot be copied.
 TEST_CASE("ExternalLoads Can Be Copied")
 {
-    opyn::init();
+    opine::init();
 
     OpenSim::Model model{"ExternalLoadsInSubdir/model-in-subdir.osim"};
     model.finalizeConnections();  // should work

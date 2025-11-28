@@ -360,14 +360,14 @@ namespace
 
 TEST_CASE("MomentArms_MomentArmsAcrossCompoundJoint")
 {
-    opyn::init();
+    opine::init();
     Object::registerType(CompoundJoint{});
     testMomentArmsAcrossCompoundJoint();
 }
 
 TEST_CASE("MomentArms_VASINT of BothLegs with no mass")
 {
-    opyn::init();
+    opine::init();
     testMomentArmDefinitionForModel("BothLegs22.osim", "r_knee_angle", "VASINT",
         SimTK::Vec2(-2*SimTK::Pi/3, SimTK::Pi/18), 0.0,
         "VASINT of BothLegs with no mass: FAILED");
@@ -376,7 +376,7 @@ TEST_CASE("MomentArms_VASINT of BothLegs with no mass")
 
 TEST_CASE("MomentArms_Rectus Femoris at hip with muscle attachment on patella defined w.r.t Femur")
 {
-    opyn::init();
+    opine::init();
     testMomentArmDefinitionForModel("testMomentArmsConstraintB.osim",
         "hip_flexion_r", "rect_fem_r", SimTK::Vec2(-SimTK::Pi/3, SimTK::Pi/3),
         -1.0, "Rectus Femoris at hip with muscle attachment on patella defined w.r.t Femur: FAILED");
@@ -385,42 +385,42 @@ TEST_CASE("MomentArms_Rectus Femoris at hip with muscle attachment on patella de
 
 TEST_CASE("MomentArms_Rectus Femoris with muscle attachment on patella defined w.r.t Femur")
 {
-    opyn::init();
+    opine::init();
     testMomentArmDefinitionForModel("testMomentArmsConstraintB.osim", "knee_angle_r", "rect_fem_r", SimTK::Vec2(-2*SimTK::Pi/3, SimTK::Pi/18), -1.0, "Rectus Femoris with muscle attachment on patella defined w.r.t Femur: FAILED");
     cout << "Rectus Femoris with muscle attachment on patella defined w.r.t Femur: PASSED\n" << endl;
 }
 
 TEST_CASE("MomentArms_Knee with Vasti attachment on patella defined w.r.t Femur")
 {
-    opyn::init();
+    opine::init();
     testMomentArmDefinitionForModel("testMomentArmsConstraintB.osim", "knee_angle_r", "vas_int_r", SimTK::Vec2(-2*SimTK::Pi/3, SimTK::Pi/18), -1.0, "Knee with Vasti attachment on patella defined w.r.t Femur: FAILED");
     cout << "Knee with Vasti attachment on patella defined w.r.t Femur: PASSED\n" << endl;
 }
 
 TEST_CASE("MomentArms_Knee with Vasti attachment on patella w.r.t Tibia")
 {
-    opyn::init();
+    opine::init();
     testMomentArmDefinitionForModel("testMomentArmsConstraintA.osim", "knee_angle_r", "vas_int_r", SimTK::Vec2(-2*SimTK::Pi/3, SimTK::Pi/18), -1.0, "Knee with Vasti attachment on patella w.r.t Tibia: FAILED");
     cout << "Knee with Vasti attachment on patella w.r.t Tibia: PASSED\n" << endl;
 }
 
 TEST_CASE("MomentArms_Moving path point across PinJoint")
 {
-    opyn::init();
+    opine::init();
     testMomentArmDefinitionForModel("MovingPathPointMomentArmTest.osim", "", "", SimTK::Vec2(-2*SimTK::Pi/3, SimTK::Pi/18), -1.0, "Moving path point across PinJoint: FAILED");
     cout << "Moving path point across PinJoint: PASSED\n" << endl;
 }
 
 TEST_CASE("MomentArms_Knee with moving muscle point (no patella)")
 {
-    opyn::init();
+    opine::init();
     testMomentArmDefinitionForModel("gait2354_simbody.osim", "knee_angle_r", "vas_int_r", SimTK::Vec2(-119*SimTK::Pi/180, 9*SimTK::Pi/180), -1.0, "Knee with moving muscle point (no patella): FAILED");
     cout << "Knee with moving muscle point (no patella): PASSED\n" << endl;
 }
 
 TEST_CASE("MomentArms_WRIST ECU TEST with MASSLESS BODIES")
 {
-    opyn::init();
+    opine::init();
     //massless should not break moment-arm solver
     testMomentArmDefinitionForModel("wrist_mass.osim", "flexion", "ECU_post-surgery", SimTK::Vec2(-SimTK::Pi/3, SimTK::Pi/3), 0.0, "WRIST ECU TEST with MASSLESS BODIES: FAILED");
     cout << "WRIST ECU TEST with MASSLESS BODIES: PASSED\n" << endl;
@@ -428,21 +428,21 @@ TEST_CASE("MomentArms_WRIST ECU TEST with MASSLESS BODIES")
 
 TEST_CASE("MomentArms_WRIST ECU TEST with MASS  = 1.0")
 {
-    opyn::init();
+    opine::init();
     testMomentArmDefinitionForModel("wrist_mass.osim", "flexion", "ECU_post-surgery", SimTK::Vec2(-SimTK::Pi/3, SimTK::Pi/3), 1.0, "WRIST ECU TEST with MASS  = 1.0 : FAILED");
     cout << "WRIST ECU TEST with MASS  = 1.0 : PASSED\n" << endl;
 }
 
 TEST_CASE("MomentArms_WRIST ECU TEST with MASS  = 100.0")
 {
-    opyn::init();
+    opine::init();
     testMomentArmDefinitionForModel("wrist_mass.osim", "flexion", "ECU_post-surgery", SimTK::Vec2(-SimTK::Pi/3, SimTK::Pi/3), 100.0, "WRIST ECU TEST with MASS  = 100.0 : FAILED");
     cout << "WRIST ECU TEST with MASS  = 100.0 : PASSED\n" << endl;
 }
 
 TEST_CASE("MomentArms_Point to point muscle across BallJoint")
 {
-    opyn::init();
+    opine::init();
     Object::registerType(CompoundJoint{});
     testMomentArmDefinitionForModel("P2PBallJointMomentArmTest.osim", "", "", SimTK::Vec2(-SimTK::Pi/2,0), -1.0, "Point to point muscle across BallJoint: FAILED");
     cout << "Point to point muscle across BallJoint: PASSED\n" << endl;
@@ -450,7 +450,7 @@ TEST_CASE("MomentArms_Point to point muscle across BallJoint")
 
 TEST_CASE("MomentArms_Point to point muscle across a ball implemented by CustomJoint")
 {
-    opyn::init();
+    opine::init();
     Object::registerType(CompoundJoint{});
     testMomentArmDefinitionForModel("P2PBallCustomJointMomentArmTest.osim", "", "", SimTK::Vec2(-SimTK::Pi/2,0), -1.0, "Point to point muscle across a ball implemented by CustomJoint: FAILED");
     cout << "Point to point muscle across a ball implemented by CustomJoint: PASSED\n" << endl;
@@ -458,7 +458,7 @@ TEST_CASE("MomentArms_Point to point muscle across a ball implemented by CustomJ
 
 TEST_CASE("MomentArms_Point to point muscle across CustomJoint")
 {
-    opyn::init();
+    opine::init();
     Object::registerType(CompoundJoint{});
     testMomentArmDefinitionForModel("P2PCustomJointMomentArmTest.osim", "", "", SimTK::Vec2(-SimTK::Pi/2,0), -1.0, "Point to point muscle across CustomJoint: FAILED");
     cout << "Point to point muscle across CustomJoint: PASSED\n" << endl;
@@ -466,7 +466,7 @@ TEST_CASE("MomentArms_Point to point muscle across CustomJoint")
 
 TEST_CASE("MomentArms_Moving path point across CustomJoint")
 {
-    opyn::init();
+    opine::init();
     Object::registerType(CompoundJoint{});
     testMomentArmDefinitionForModel("MovingPointCustomJointMomentArmTest.osim", "", "", SimTK::Vec2(-SimTK::Pi/2,0), -1.0, "Moving path point across CustomJoint: FAILED");
     cout << "Moving path point across CustomJoint: PASSED\n" << endl;
@@ -474,35 +474,35 @@ TEST_CASE("MomentArms_Moving path point across CustomJoint")
 
 TEST_CASE("MomentArms_Path with wrapping across CustomJoint")
 {
-    opyn::init();
+    opine::init();
     testMomentArmDefinitionForModel("WrapPathCustomJointMomentArmTest.osim", "", "", SimTK::Vec2(-SimTK::Pi/2,0), -1.0, "Path with wrapping across CustomJoint: FAILED");
     cout << "Path with wrapping across CustomJoint: PASSED\n" << endl;
 }
 
 TEST_CASE("MomentArms_Path on constrained body across CustomJoint")
 {
-    opyn::init();
+    opine::init();
     testMomentArmDefinitionForModel("PathOnConstrainedBodyMomentArmTest.osim", "", "", SimTK::Vec2(-SimTK::Pi/2,0), -1.0, "Path on constrained body across CustomJoint: FAILED");
     cout << "Path on constrained body across CustomJoint: PASSED\n" << endl;
 }
 
 TEST_CASE("MomentArms_Multiple moving path points test 1")
 {
-    opyn::init();
+    opine::init();
     testMomentArmDefinitionForModel("MultipleMPPsMomentArmTest.osim", "knee_angle_1", "vas_int_r", SimTK::Vec2(-1.99*SimTK::Pi/3, SimTK::Pi/18), -1.0, "Multiple moving path points: FAILED");
     cout << "Multiple moving path points test 1: PASSED\n" << endl;
 }
 
 TEST_CASE("MomentArms_Multiple moving path points test 2")
 {
-    opyn::init();
+    opine::init();
     testMomentArmDefinitionForModel("MultipleMPPsMomentArmTest.osim", "knee_angle_2", "vas_int_r", SimTK::Vec2(-1.99*SimTK::Pi/3, SimTK::Pi/18), -1.0, "Multiple moving path points: FAILED");
     cout << "Multiple moving path points test 2: PASSED\n" << endl;
 }
 
 TEST_CASE("MomentArms_Multiple moving path points coupled coordinates test")
 {
-    opyn::init();
+    opine::init();
     testMomentArmDefinitionForModel("CoupledCoordinatesMPPsMomentArmTest.osim", "foot_angle", "vas_int_r", SimTK::Vec2(-2*SimTK::Pi/3, SimTK::Pi/18), -1.0, "Multiple moving path points: FAILED");
     cout << "Multiple moving path points coupled coordinates test: PASSED\n" << endl;
 }

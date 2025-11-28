@@ -65,7 +65,7 @@ namespace
 
 TEST_CASE("TestPoints_StationOnBody")
 {
-    opyn::init();
+    opine::init();
 
     SimTK::Vec3 tolerance(SimTK::Eps);
 
@@ -110,7 +110,7 @@ TEST_CASE("TestPoints_StationOnBody")
 
 TEST_CASE("TestPoints_StationOnOffsetFrame")
 {
-    opyn::init();
+    opine::init();
 
     using SimTK::Vec3;
     SimTK::Vec3 tolerance(SimTK::Eps);

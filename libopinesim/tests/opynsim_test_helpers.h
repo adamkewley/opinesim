@@ -8,7 +8,7 @@
 #include <string>
 #include <string_view>
 
-namespace opyn
+namespace opine
 {
     // returns true if `sv` contains `substr`
     bool contains(std::string_view sv, std::string_view substr);
@@ -24,7 +24,7 @@ namespace opyn
     try {                                                                   \
       GTEST_SUPPRESS_UNREACHABLE_CODE_WARNING_BELOW_(statement);            \
     } catch (std::exception const& ex) {                                    \
-      if (::opyn::contains(ex.what(), substr)) {                            \
+      if (::opine::contains(ex.what(), substr)) {                            \
           gtest_caught_expected = true;                                     \
       }                                                                     \
       else {                                                                \

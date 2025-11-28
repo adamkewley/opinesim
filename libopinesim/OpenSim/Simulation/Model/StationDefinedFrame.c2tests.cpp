@@ -119,7 +119,7 @@ namespace {
 
 TEST_CASE("StationDefinedFrame_IsRegistered")
 {
-    opyn::init();
+    opine::init();
     // sanity check: `StationDefinedFrame` should be part of the general `Object` registry
     ArrayPtrs<StationDefinedFrame> objs;
     Object::getRegisteredObjectsOfGivenType<StationDefinedFrame>(objs);
@@ -660,7 +660,7 @@ TEST_CASE("StationDefinedFrame_StationDefinedFrameBasicOsimLoadsFine")
     // ensures the implementation can load a very basic `osim` file containing one
     // `StationDefinedFrame` defined in ground
 
-    opyn::init();
+    opine::init();
 
     Model model{"StationDefinedFrames_Basic.osim"};
     REQUIRE_NOTHROW(model.buildSystem());
@@ -674,7 +674,7 @@ TEST_CASE("StationDefinedFrame_StationDefinedFrameAdvancedLoadsFine")
     // contains `StationDefinedFrame`s with joints, attached to meshes via PoFs,
     // etc.
 
-    opyn::init();
+    opine::init();
 
     Model model{"StationDefinedFrames_Advanced.osim"};
     REQUIRE_NOTHROW(model.buildSystem());

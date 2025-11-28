@@ -60,7 +60,7 @@ TEST_CASE("Manager_StationCalcWithManager")
 {
     using SimTK::Vec3;
 
-    opyn::init();
+    opine::init();
 
     cout << "Running testStationCalcWithManager" << endl;
 
@@ -224,7 +224,7 @@ TEST_CASE("Manager_StateChangesBetweenIntegration")
 
 TEST_CASE("Manager_ExcitationUpdatesWithManager")
 {
-    opyn::init();
+    opine::init();
 
     cout << "Running testExcitationUpdatesWithManager" << endl;
     Model arm("arm26.osim");
@@ -400,7 +400,7 @@ TEST_CASE("Manager_IntegratorInterface")
 
 TEST_CASE("Manager_Exceptions")
 {
-    opyn::init();
+    opine::init();
 
     cout << "Running testExceptions" << endl;
     Model arm1("arm26.osim");

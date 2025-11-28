@@ -84,14 +84,14 @@ namespace
 
 TEST(PolynomialPathFitter, noModel)
 {
-    opyn::init();
+    opine::init();
     PolynomialPathFitter fitter;
     OPYN_THROWS_WITH_SUBSTR(fitter.run(), "No source model.");
 }
 
 TEST(PolynomialPathFitter, noCoordinatesTable)
 {
-    opyn::init();
+    opine::init();
     PolynomialPathFitter fitter;
     fitter.setModel(createHangingMuscleModel());
     OPYN_THROWS_WITH_SUBSTR(fitter.run(), "No source table.");
@@ -99,7 +99,7 @@ TEST(PolynomialPathFitter, noCoordinatesTable)
 
 TEST(PolynomialPathFitter, missingMetadata)
 {
-    opyn::init();
+    opine::init();
     PolynomialPathFitter fitter;
     fitter.setModel(createHangingMuscleModel());
     fitter.setCoordinateValues(createCoordinatesTable(true, false));
@@ -108,7 +108,7 @@ TEST(PolynomialPathFitter, missingMetadata)
 
 TEST(PolynomialPathFitter, missingCoordinateData)
 {
-    opyn::init();
+    opine::init();
     PolynomialPathFitter fitter;
     fitter.setModel(createHangingMuscleModel());
     fitter.setCoordinateValues(createCoordinatesTable(false, true));
@@ -117,7 +117,7 @@ TEST(PolynomialPathFitter, missingCoordinateData)
 
 TEST(PolynomialPathFitter, numberOfThreads)
 {
-    opyn::init();
+    opine::init();
     PolynomialPathFitter fitter;
     fitter.setModel(createHangingMuscleModel());
     fitter.setCoordinateValues(createCoordinatesTable(true, true));
@@ -127,7 +127,7 @@ TEST(PolynomialPathFitter, numberOfThreads)
 
 TEST(PolynomialPathFitter, numberOfSamplesPerFrame)
 {
-    opyn::init();
+    opine::init();
     PolynomialPathFitter fitter;
     fitter.setModel(createHangingMuscleModel());
     fitter.setCoordinateValues(createCoordinatesTable(true, true));
@@ -137,7 +137,7 @@ TEST(PolynomialPathFitter, numberOfSamplesPerFrame)
 
 TEST(PolynomialPathFitter, latinHypercubeAlgorithm)
 {
-    opyn::init();
+    opine::init();
     PolynomialPathFitter fitter;
     fitter.setModel(createHangingMuscleModel());
     fitter.setCoordinateValues(createCoordinatesTable(true, true));
@@ -147,7 +147,7 @@ TEST(PolynomialPathFitter, latinHypercubeAlgorithm)
 
 TEST(PolynomialPathFitter, maximumPolynomialOrder)
 {
-    opyn::init();
+    opine::init();
     PolynomialPathFitter fitter;
     fitter.setModel(createHangingMuscleModel());
     fitter.setCoordinateValues(createCoordinatesTable(true, true));

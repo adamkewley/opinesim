@@ -132,7 +132,7 @@ private:
 
 TEST_CASE("DeGrooteFregly2016Muscle basics") {
 
-    opyn::init();
+    opine::init();
 
     Model model;
     model.setName("muscle");

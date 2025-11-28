@@ -39,7 +39,7 @@ bool Optimizer::isAlgorithmAvailable(OptimizerAlgorithm algorithm) {
         case LBFGS:         return LBFGSOptimizer::isAvailable();
         case LBFGSB:        return LBFGSBOptimizer::isAvailable();
 #if SimTK_DEFAULT_PRECISION==2 // double only
-        case CFSQP:         return false;  // opynsim: always disables CFSQP because it required dynamic linking
+        case CFSQP:         return false;  // opinesim: always disables CFSQP because it required dynamic linking
 #endif
         case CMAES:         return CMAESOptimizer::isAvailable();
         default:            return false;
@@ -104,7 +104,7 @@ Optimizer::constructOptimizerRep( const OptimizerSystem& sys, OptimizerAlgorithm
 #if SimTK_DEFAULT_PRECISION==2 // double only
     else if( algorithm == CFSQP ) {
         try {
-            throw SimTK::Exception::Base{"CFSQPOptimizer is not supported via opynsim: the osimCFSQP optimizer isn't supplied in-tree"};
+            throw SimTK::Exception::Base{"CFSQPOptimizer is not supported via opinesim: the osimCFSQP optimizer isn't supplied in-tree"};
         } catch (const SimTK::Exception::Base &ex) {
             std::cout << ex.getMessage() << std::endl;
             std::cout << "Failed to load CFSQP library. "

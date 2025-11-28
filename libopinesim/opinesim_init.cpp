@@ -23,11 +23,11 @@
 #include <sstream>
 #include <utility>
 
-using namespace opyn;
+using namespace opine;
 
 namespace
 {
-    constinit std::atomic_flag g_opynsim_initialized{};
+    constinit std::atomic_flag g_opinesim_initialized{};
 
     int setenv_wrapper(const char* name, const char* value, int overwrite)
     {
@@ -126,20 +126,20 @@ namespace
     }
 }
 
-void opyn::InitConfiguration::impl_log_message(std::string_view payload, LogLevel level)
+void opine::InitConfiguration::impl_log_message(std::string_view payload, LogLevel level)
 {
     std::cerr << label_for(level) << ": " << payload << std::endl;
 }
 
-void opyn::init()
+void opine::init()
 {
     InitConfiguration config;
     init(config);
 }
 
-void opyn::init(InitConfiguration& config)
+void opine::init(InitConfiguration& config)
 {
-    if (g_opynsim_initialized.test_and_set()) {
+    if (g_opinesim_initialized.test_and_set()) {
         return;  // already initialized
     }
 

@@ -419,7 +419,7 @@ TEST(MuscleFirstOrderActivationDynamicModel, propertyBounds)
 
 TEST(MuscleFirstOrderActivationDynamicModel, MuscleFirstOrderDynamicModel_Serialization)
 {
-    opyn::init();
+    opine::init();
 
     /**
     * Test conditions:

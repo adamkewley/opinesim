@@ -301,7 +301,7 @@ namespace
  */
 TEST(MuscleFixedWidthPennationModel, works)
 {
-    opyn::init();
+    opine::init();
 
         cout << endl;
         cout << "**************************************************" << endl;

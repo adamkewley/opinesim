@@ -20,7 +20,7 @@ using SimTK::convertDegreesToRadians;
 // Build an OpenSim dynamic walker model and save it to an OSIM file.
 TEST_CASE("Example_BuildDynamicWalker")
 {
-    opyn::init();
+    opine::init();
 
     // Code to the construct the model will go here
     // Section: Setup

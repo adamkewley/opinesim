@@ -454,7 +454,7 @@ TEST_CASE("testCoordinateLocking")
 {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     cout << endl;
     cout << "==================================================================" << endl;
@@ -552,7 +552,7 @@ TEST_CASE("testWeldConstraint")
 {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     cout << endl;
     cout << "==================================================================" << endl;
@@ -737,7 +737,7 @@ TEST_CASE("testCoordinateCouplerConstraint")
 {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     cout << endl;
     cout << "=================================================================" << endl;
@@ -943,7 +943,7 @@ TEST_CASE("testRollingOnSurfaceConstraint")
 {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     cout << endl;
     cout << "=================================================================" << endl;
@@ -1080,7 +1080,7 @@ TEST_CASE("testRollingOnSurfaceConstraint")
 
 TEST_CASE("testSerializeDeserialize")
 {
-    opyn::init();
+    opine::init();
 
     std::cout << "Test serialize & deserialize." << std::endl;
 

@@ -562,7 +562,7 @@ namespace
 
 TEST_CASE("Probes_test")
 {
-    opyn::init();
+    opine::init();
 
     Millard2012EquilibriumMuscle muscle("muscle",
         MaxIsometricForce0,

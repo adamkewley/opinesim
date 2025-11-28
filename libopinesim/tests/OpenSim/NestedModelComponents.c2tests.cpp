@@ -111,12 +111,12 @@ namespace
 
 TEST_CASE("NestedModelComponents_PendulumModelWithNestedJoints_Device")
 {
-    opyn::init();
+    opine::init();
     testPendulumModelWithNestedJoints<Device>();
 }
 
 TEST_CASE("NestedModelComponents_PendulumModelWithNestedJoints_Model")
 {
-    opyn::init();
+    opine::init();
     testPendulumModelWithNestedJoints<Model>();
 }

@@ -351,17 +351,17 @@ namespace {
 //~0.18s for CoordinateStateVariable::setValue() NOT enforcing constraints
 //       plus explicit Model::assemble() after model.setStateVariableValues()
 TEST_CASE("SetStateValues") {
-    opyn::init();
+    opine::init();
     instrumentSetStateValues("PushUpToesOnGroundLessPreciseConstraints.osim");
 }
 
 TEST_CASE("AssemblySatifiesConstraints") {
-    opyn::init();
+    opine::init();
     testAssemblySatisfiesConstraints("knee_patella_ligament.osim");
 }
 
 TEST_CASE("AssembleModelWithConstraints") {
-    opyn::init();
+    opine::init();
     SECTION("PushUpToesOnGroundExactConstraints") {
         testAssembleModelWithConstraints("PushUpToesOnGroundExactConstraints.osim");
     }
@@ -375,7 +375,7 @@ TEST_CASE("AssembleModelWithConstraints") {
 
 TEST_CASE("CoordinateCouplerCompoundFunction") {
 
-    opyn::init();
+    opine::init();
 
     // Test that CoordinateCouplerConstraint properly handles functions with
     // multiple independent variables.

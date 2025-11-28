@@ -401,7 +401,7 @@ TEST_CASE("testOrientationsReference") {
 
 TEST_CASE("testAccuracy") {
 
-    opyn::init();
+    opine::init();
 
     std::unique_ptr<Model> pendulum{ constructPendulumWithMarkers() };
     Coordinate& coord = pendulum->getCoordinateSet()[0];
@@ -517,7 +517,7 @@ TEST_CASE("testAccuracy") {
 
 TEST_CASE("testUpdateMarkerWeights") {
 
-    opyn::init();
+    opine::init();
 
     std::unique_ptr<Model> pendulum{ constructPendulumWithMarkers() };
     Coordinate& coord = pendulum->getCoordinateSet()[0];
@@ -621,7 +621,7 @@ TEST_CASE("testUpdateMarkerWeights") {
 }
 
 TEST_CASE("testTrackWithUpdateMarkerWeights") {
-    opyn::init();
+    opine::init();
 
     std::unique_ptr<Model> pendulum{ constructPendulumWithMarkers() };
     Coordinate& coord = pendulum->getCoordinateSet()[0];
@@ -694,7 +694,7 @@ TEST_CASE("testTrackWithUpdateMarkerWeights") {
 
 TEST_CASE("testNumberOfMarkersMismatch") {
 
-    opyn::init();
+    opine::init();
 
     std::unique_ptr<Model> pendulum{ constructPendulumWithMarkers() };
     const Coordinate& coord = pendulum->getCoordinateSet()[0];
@@ -813,7 +813,7 @@ TEST_CASE("testNumberOfMarkersMismatch") {
 }
 
 TEST_CASE("testNumberOfOrientationsMismatch") {
-    opyn::init();
+    opine::init();
 
     std::unique_ptr<Model> leg{ constructLegWithOrientationFrames() };
     const Coordinate& coord = leg->getCoordinateSet()[0];

@@ -244,7 +244,7 @@ TEST_CASE("ConstantCurvature_jacobians3")
 
 TEST_CASE("ConstantCurvature_works")
 {
-    opyn::init();
+    opine::init();
 
     Model model;
     model.setName("spring-stack");

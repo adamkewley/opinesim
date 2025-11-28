@@ -36,7 +36,7 @@ using namespace OpenSim;
 
 TEST(ModelProcessor, Exceptions)
 {
-    opyn::init();
+    opine::init();
 
     Object::registerType(ModelProcessor());
 
@@ -66,7 +66,7 @@ TEST(ModelProcessor, Exceptions)
 
 TEST(ModelProcessor, OperatorsTakeEffect)
 {
-    opyn::init();
+    opine::init();
 
     Object::registerType(ModelProcessor());
 
@@ -87,7 +87,7 @@ TEST(ModelProcessor, OperatorsTakeEffect)
 
 TEST(ModelProcessor, Serialization)
 {
-    opyn::init();
+    opine::init();
 
     Object::registerType(ModelProcessor());
 
@@ -144,7 +144,7 @@ Model createElbowModel() {
 
 TEST(ModelProcessor, ModOpRemoveMuscles)
 {
-    opyn::init();
+    opine::init();
 
     ModelProcessor proc(createElbowModel());
     proc.append(ModOpRemoveMuscles());
@@ -156,7 +156,7 @@ TEST(ModelProcessor, ModOpRemoveMuscles)
 
 TEST(ModelProcessor, ModOpReplaceMusclesWithPathActuators)
 {
-    opyn::init();
+    opine::init();
 
     ModelProcessor proc(createElbowModel());
     proc.append(ModOpReplaceMusclesWithPathActuators());
@@ -169,7 +169,7 @@ TEST(ModelProcessor, ModOpReplaceMusclesWithPathActuators)
 
 TEST(ModelProcessor, ModOpPrescribeMotion)
 {
-    opyn::init();
+    opine::init();
 
     // model has a slider as a Component
     auto unprescribedModel = ModelFactory::createSlidingPointMass();

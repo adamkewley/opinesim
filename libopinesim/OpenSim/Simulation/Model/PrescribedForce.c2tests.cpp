@@ -154,7 +154,7 @@ TEST_CASE("PrescribedForce_NoForce")
 {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     vector<Real> times;
     vector<Vec3> accel;
@@ -175,7 +175,7 @@ TEST_CASE("PrescribedForce_ForceAtOrigin")
 {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     vector<Real> times;
     vector<Vec3> accel;
@@ -202,7 +202,7 @@ TEST_CASE("PrescribedForce_ForceAtPoint")
 {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     Mat33 invInertia = ballMass.getInertia().toMat33().invert();
     vector<Real> times;
@@ -226,7 +226,7 @@ TEST_CASE("PrescribedForce_Torque")
 {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     Mat33 invInertia = ballMass.getInertia().toMat33().invert();
     vector<Real> times;

@@ -63,7 +63,7 @@ namespace {
 
 TEST_CASE("Body")
 {
-    opyn::init();
+    opine::init();
 
     cout << "\nRunning testBody" << endl;
     Model* pendulum = new Model("double_pendulum.osim");
@@ -110,7 +110,7 @@ TEST_CASE("Body")
 
 TEST_CASE("PhysicalOffsetFrameOnBody")
 {
-    opyn::init();
+    opine::init();
 
     SimTK::Vec3 tolerance(SimTK::Eps);
 
@@ -233,7 +233,7 @@ TEST_CASE("PhysicalOffsetFrameOnPhysicalOffsetFrameAsJointChild")
 
 TEST_CASE("PhysicalOffsetFrameOnPhysicalOffsetFrame")
 {
-    opyn::init();
+    opine::init();
 
     SimTK::Vec3 tolerance(SimTK::Eps);
 
@@ -300,7 +300,7 @@ TEST_CASE("PhysicalOffsetFrameOnPhysicalOffsetFrame")
 
 TEST_CASE("PhysicalOffsetFrameOnBodySerialize")
 {
-    opyn::init();
+    opine::init();
 
     SimTK::Vec3 tolerance(SimTK::Eps);
 
@@ -344,7 +344,7 @@ TEST_CASE("PhysicalOffsetFrameOnBodySerialize")
 
 TEST_CASE("PhysicalOffsetFrameOnPhysicalOffsetFrameOrder")
 {
-    opyn::init();
+    opine::init();
 
     cout << "\nRunning testPhysicalOffsetFrameOnPhysicalOffsetFrameOrder" << endl;
     // The order of the offset frames in the Model's "components" property list
@@ -415,7 +415,7 @@ TEST_CASE("PhysicalOffsetFrameOnPhysicalOffsetFrameOrder")
 
 TEST_CASE("FilterByFrameType")
 {
-    opyn::init();
+    opine::init();
 
     cout << "\nRunning testFilterByFrameType" << endl;
 
@@ -490,7 +490,7 @@ TEST_CASE("FilterByFrameType")
 
 TEST_CASE("VelocityAndAccelerationMethods")
 {
-    opyn::init();
+    opine::init();
 
     cout << "\nRunning testVelocityAndAccelerationMethods" << endl;
 

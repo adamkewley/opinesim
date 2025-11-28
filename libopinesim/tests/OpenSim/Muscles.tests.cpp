@@ -536,7 +536,7 @@ namespace
 
 TEST(Muscles, testRigidTendonMuscle)
 {
-    opyn::init();
+    opine::init();
 
     RigidTendonMuscle   muscle( "muscle",
                                 MaxIsometricForce0,
@@ -569,7 +569,7 @@ TEST(Muscles, testRigidTendonMuscle)
 
 TEST(Muscles, Thelen2003Muscle)
 {
-    opyn::init();
+    opine::init();
     Thelen2003Muscle muscle("muscle",
                             MaxIsometricForce0,
                             OptimalFiberLength0,
@@ -841,7 +841,7 @@ TEST(Muscles, Thelen2003Muscle)
 
 TEST(Muscles, Millard2012EquilibriumMuscle)
 {
-    opyn::init();
+    opine::init();
     Millard2012EquilibriumMuscle muscle("muscle",
                             MaxIsometricForce0,
                             OptimalFiberLength0,
@@ -950,7 +950,7 @@ TEST(Muscles, Millard2012EquilibriumMuscle)
 
 TEST(Muscles, Millard2012AccelerationMuscle)
 {
-    opyn::init();
+    opine::init();
 
     Millard2012AccelerationMuscle muscle("muscle",
                             MaxIsometricForce0,
@@ -987,7 +987,7 @@ TEST(Muscles, Millard2012AccelerationMuscle)
 
 TEST(Muscles, DeGrooteFregly2016Muscle)
 {
-    opyn::init();
+    opine::init();
 
     DeGrooteFregly2016Muscle muscle;
     muscle.setName("muscle");

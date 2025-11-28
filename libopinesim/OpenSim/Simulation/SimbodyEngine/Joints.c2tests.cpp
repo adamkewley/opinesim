@@ -621,7 +621,7 @@ namespace {
 /// First compare behavior of a double pendulum with Universal hip and
 /// Pin-like knee
 TEST_CASE("testCustomVsUniversalPin") {
-    opyn::init();
+    opine::init();
 
     using namespace SimTK;
 
@@ -728,7 +728,7 @@ TEST_CASE("testCustomVsUniversalPin") {
 /// Compare behavior of a double pendulum with pin hip and function-based
 /// translating tibia knee
 TEST_CASE("testCustomJointVsFunctionBased") {
-    opyn::init();
+    opine::init();
 
     using namespace SimTK;
 
@@ -894,7 +894,7 @@ TEST_CASE("testCustomJointVsFunctionBased") {
 
 /// Compare behavior of a double pendulum with an Ellipsoid hip and pin knee
 TEST_CASE("testEllipsoidJoint") {
-    opyn::init();
+    opine::init();
 
     using namespace SimTK;
 
@@ -1019,7 +1019,7 @@ TEST_CASE("testEllipsoidJoint") {
 
 // Compare behavior of a double pendulum (1) with welded foot and toes
 TEST_CASE("testWeldJoint unrandomized") {
-    opyn::init();
+    opine::init();
 
     testWeldJoint(false);
 }
@@ -1027,7 +1027,7 @@ TEST_CASE("testWeldJoint unrandomized") {
 // Compare previous OpenSim model but with randomized body order in BodySet
 // to test connectBodies
 TEST_CASE("testWeldJoint randomized") {
-    opyn::init();
+    opine::init();
 
     testWeldJoint(true);
 }
@@ -1037,7 +1037,7 @@ TEST_CASE("testWeldJoint randomized") {
 /// EllipsoidJoint and the fact that coordinates cannot map to/from
 /// quaternions
 TEST_CASE("testFreeJoint") {
-    opyn::init();
+    opine::init();
 
     using namespace SimTK;
 
@@ -1168,7 +1168,7 @@ TEST_CASE("testFreeJoint") {
 } // end testFreeJoint
 
 TEST_CASE("testScapulothoracicJoint") {
-    opyn::init();
+    opine::init();
 
     cout << endl;
     cout << "============================================================="
@@ -1257,7 +1257,7 @@ TEST_CASE("testScapulothoracicJoint") {
 /// support EllipsoidJoint and the fact that coordinates cannot map to/from
 /// quaternions
 TEST_CASE("testBallJoint") {
-    opyn::init();
+    opine::init();
 
     using namespace SimTK;
 
@@ -1371,7 +1371,7 @@ TEST_CASE("testBallJoint") {
 
 /// Compare behavior of a double pendulum with OpenSim pin hip and pin knee
 TEST_CASE("testPinJoint") {
-    opyn::init();
+    opine::init();
 
     using namespace SimTK;
 
@@ -1535,7 +1535,7 @@ TEST_CASE("testPinJoint") {
 
 /// Compare behavior of a two body pendulum with OpenSim pin hip and slider knee
 TEST_CASE("testSliderJoint") {
-    opyn::init();
+    opine::init();
 
     using namespace SimTK;
 
@@ -1660,7 +1660,7 @@ TEST_CASE("testSliderJoint") {
 
 /// Compare behavior of a two body model connected via planar joints
 TEST_CASE("testPlanarJoint") {
-    opyn::init();
+    opine::init();
 
     using namespace SimTK;
 
@@ -1787,7 +1787,7 @@ TEST_CASE("testPlanarJoint") {
 
 /// Compare behavior of a Free hip and pin knee
 TEST_CASE("testCustomWithMultidimFunction") {
-    opyn::init();
+    opine::init();
 
     using namespace SimTK;
 
@@ -1925,7 +1925,7 @@ TEST_CASE("testCustomWithMultidimFunction") {
 /// Compare custom implementation of Gimbal to a Compound (multi-mobilizer)
 /// Joint version
 TEST_CASE("testCustomVsCompoundJoint") {
-    opyn::init();
+    opine::init();
 
     using namespace SimTK;
 
@@ -2133,7 +2133,7 @@ TEST_CASE("testAddedFreeJointForBodyWithoutJoint") {
 /// model creation should automatically reverse joints to build a tree
 /// but preserve the sense of the joint as specified by the user.
 TEST_CASE("testAutomaticJointReversal") {
-    opyn::init();
+    opine::init();
 
     using namespace OpenSim;
 
@@ -2332,7 +2332,7 @@ TEST_CASE("testAutomaticJointReversal") {
 /// The parent and child frames should be swapped if the "reverse" element
 /// has been set to "true" in an old model file.
 TEST_CASE("testUserJointReversal") {
-    opyn::init();
+    opine::init();
 
     using namespace OpenSim;
 
@@ -2371,7 +2371,7 @@ TEST_CASE("testUserJointReversal") {
 
 /// test that kinematic loops are broken to form a tree with constraints
 TEST_CASE("testAutomaticLoopJointBreaker") {
-    opyn::init();
+    opine::init();
 
     cout << endl;
     cout << "==========================================================="
@@ -2730,7 +2730,7 @@ TEST_CASE("testMotionTypesForCustomJointCoordinates") {
 /// for a transform axis of a CustomJoint acts as a simple offset of
 /// the Coordinate value with otherwise identical dynamics
 TEST_CASE("testNonzeroInterceptCustomJointVsPin") {
-    opyn::init();
+    opine::init();
 
     using namespace SimTK;
 
@@ -2836,7 +2836,7 @@ TEST_CASE("testNonzeroInterceptCustomJointVsPin") {
 // isn't detected until downstream code (e.g. calls `getMaxRange()` or similar)
 TEST_CASE("testJointWithInvalidCoordinatesThrowsOnFinalization")
 {
-    opyn::init();
+    opine::init();
 
     OpenSim::Model model;
 

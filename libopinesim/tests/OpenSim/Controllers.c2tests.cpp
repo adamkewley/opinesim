@@ -56,7 +56,7 @@ using namespace std;
 using Catch::Matchers::ContainsSubstring;
 
 TEST_CASE("Test Controller interface") {
-    opyn::init();
+    opine::init();
 
     Model model = ModelFactory::createNLinkPendulum(2);
     auto* controller = new PrescribedController();
@@ -85,7 +85,7 @@ TEST_CASE("Test Controller interface") {
 TEST_CASE("testControlSetControllerOnBlock") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     // Create a new OpenSim model
     Model osimModel;
@@ -181,7 +181,7 @@ TEST_CASE("testControlSetControllerOnBlock") {
 TEST_CASE("testPrescribedControllerOnBlock") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     auto enabled = GENERATE(true, false);
 
@@ -280,7 +280,7 @@ TEST_CASE("testPrescribedControllerOnBlock") {
 TEST_CASE("testCorrectionControllerOnBlock") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     // Create a new OpenSim model
     Model osimModel;
@@ -332,7 +332,7 @@ TEST_CASE("testCorrectionControllerOnBlock") {
 TEST_CASE("testPrescribedControllerFromFile") {
     using namespace SimTK;
 
-    opyn::init();
+    opine::init();
 
     std::string modelFile = "arm26.osim";
     std::string actuatorsFile = "arm26_Reserve_Actuators.xml";
@@ -437,7 +437,7 @@ TEST_CASE("testPrescribedControllerFromFile") {
 }
 
 TEST_CASE("PrescribedController control function ordering") {
-    opyn::init();
+    opine::init();
 
     Model model = ModelFactory::createNLinkPendulum(3);
     auto* controller = new PrescribedController();
@@ -479,7 +479,7 @@ TEST_CASE("PrescribedController control function ordering") {
 }
 
 TEST_CASE("PrescribedController behavior") {
-    opyn::init();
+    opine::init();
 
     Model model("testControllers_TugOfWar.osim");
     model.initSystem();
@@ -507,7 +507,7 @@ TEST_CASE("PrescribedController behavior") {
 }
 
 TEST_CASE("Marking controls as invalid") {
-    opyn::init();
+    opine::init();
 
     Model model = ModelFactory::createNLinkPendulum(2);
     auto* controller = new PrescribedController();

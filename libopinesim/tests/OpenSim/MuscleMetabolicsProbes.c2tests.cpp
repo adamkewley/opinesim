@@ -500,7 +500,7 @@ TEST_CASE("MuscleMetabolicsProbes_compareUmbergerProbeToPublishedResults")
 {
     cout << "Comparing Umberger2010 probe output to published results" << endl;
 
-    opyn::init();
+    opine::init();
 
     //--------------------------------------------------------------------------
     // Generate data for soleus muscle.
@@ -664,7 +664,7 @@ TEST_CASE("MuscleMetabolicsProbes_ProbesUsingMillardMuscleSimulation")
 
     cout << "Testing Umberger2010 and Bhargava2004 probes in simulation" << endl;
 
-    opyn::init();
+    opine::init();
 
     Model model;
     model.setName("testModel_metabolics");

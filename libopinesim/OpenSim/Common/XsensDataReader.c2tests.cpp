@@ -40,7 +40,7 @@ PacketCounter<tab>SampleTimeFine<tab>Year<tab>Month<tab>Day<tab>Second<tab>UTC_N
 
 TEST_CASE("XsensDataReader")
 {
-    opyn::init();
+    opine::init();
 
     XsensDataReaderSettings readerSettings;
     std::vector<std::string> imu_names{ "shank", "thigh" };

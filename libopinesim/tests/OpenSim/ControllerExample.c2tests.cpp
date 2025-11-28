@@ -263,7 +263,7 @@ namespace
 */
 TEST_CASE("ControllerExample_runs")
 {
-    opyn::init();
+    opine::init();
 
     // Create an OpenSim model from the model file provided.
     Model osimModel( "tugOfWar_model_ThelenOnly.osim" );

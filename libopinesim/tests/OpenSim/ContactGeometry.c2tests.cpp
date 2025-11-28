@@ -576,7 +576,7 @@ TEST_CASE("Compare Hertz and Mesh Contact Results") {
 }
 
 TEST_CASE("Intermediate Frames") {
-    opyn::init();
+    opine::init();
     testIntermediateFrames<OpenSim::HuntCrossleyForce>();
     testIntermediateFrames<OpenSim::ElasticFoundationForce>();
 }

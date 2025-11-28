@@ -14,12 +14,12 @@ namespace
     }
 }
 
-bool opyn::contains(std::string_view sv, std::string_view substr)
+bool opine::contains(std::string_view sv, std::string_view substr)
 {
     return std::search(sv.begin(), sv.end(), substr.begin(), substr.end()) != sv.end();
 }
 
-bool opyn::catch2_approx_equals(double lhs, double rhs, double eps)
+bool opine::catch2_approx_equals(double lhs, double rhs, double eps)
 {
     // from: https://github.com/catchorg/Catch2/blob/v3.3.0/src/catch2/catch_approx.cpp#L54
     if (is_within_margin(lhs, rhs, 0.0)) {

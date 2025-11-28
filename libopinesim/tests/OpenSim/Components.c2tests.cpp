@@ -456,7 +456,7 @@ namespace {
 
 TEST_CASE("testComponents")
 {
-    opyn::init();
+    opine::init();
     for (Component* c : ComponentTestCases{}) {
         DYNAMIC_SECTION("test " << c->getConcreteClassName())
         {

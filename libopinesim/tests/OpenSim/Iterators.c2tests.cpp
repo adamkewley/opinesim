@@ -94,7 +94,7 @@ class Device : public ModelComponent {
 
 TEST_CASE("testIterators_NestedComponentListConsistency")
 {
-    opyn::init();
+    opine::init();
 
     using SimTK::Vec3;
     using SimTK::Inertia;
@@ -149,7 +149,7 @@ TEST_CASE("testIterators_NestedComponentListConsistency")
 
 TEST_CASE("testIterators_ComponentListConst")
 {
-    opyn::init();
+    opine::init();
 
     Model model(modelFilename);
     model.printSubcomponentInfo();
@@ -297,7 +297,7 @@ TEST_CASE("testIterators_ComponentListConst")
 // components.
 TEST_CASE("testIterators_ComponentListNonConstWithConstIterator")
 {
-    opyn::init();
+    opine::init();
 
     Model model(modelFilename);
 
@@ -432,7 +432,7 @@ TEST_CASE("testIterators_ComponentListNonConstWithConstIterator")
 // allow modifying the elements of the list.
 TEST_CASE("testIterators_ComponentListNonConstWithNonConstIterator")
 {
-    opyn::init();
+    opine::init();
 
     Model model(modelFilename);
 
@@ -539,7 +539,7 @@ TEST_CASE("testIterators_ComponentListNonConstWithNonConstIterator")
 // Ensure that we can compare const_iterator and (non-const) iterator.
 TEST_CASE("testIterators_ComponentListComparisonOperators")
 {
-    opyn::init();
+    opine::init();
 
     Model model(modelFilename);
 

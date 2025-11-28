@@ -25,7 +25,7 @@
  * This is a duplicate of Radu's pendLr.c example converted to C++ and using
  * the SimTKcpodes interface instead of the original C one.
  *
- * It was then subsequently ported to googletest for opynsim.
+ * It was then subsequently ported to googletest for opinesim.
  */
 
 //#define SimTK_USE_STATIC_LIBRARIES
