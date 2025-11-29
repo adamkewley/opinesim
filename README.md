@@ -1,10 +1,10 @@
 # opinesim
 
-> An opinionated refactor of [simbody](https://github.com/simbody/simbody) and [opensim-core](https://github.com/opensim-org/opensim-core)
+> An opinionated refactor of [simbody](https://github.com/simbody/simbody) and [opensim-core](https://github.com/opensim-org/opensim-core).
 
 > [!CAUTION]
-> This isn't currently intended for public or production use. Read/use it at your own
-> risk, and don't expect stability of support.
+> This isn't currently intended for public or production use. It's just something that
+> I'm hacking away on. Read/use it at your own risk, and don't expect stability of support.
 
 `opinesim` is an unsupported, opinionated refactor of [simbody](https://github.com/simbody/simbody)
 and [opensim-core](https://github.com/opensim-org/opensim-core) that strives to maintain backwards
