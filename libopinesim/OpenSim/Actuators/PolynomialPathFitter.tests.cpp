@@ -86,7 +86,7 @@ TEST(PolynomialPathFitter, noModel)
 {
     opine::init();
     PolynomialPathFitter fitter;
-    OPYN_THROWS_WITH_SUBSTR(fitter.run(), "No source model.");
+    OPINESIM_THROWS_WITH_SUBSTR(fitter.run(), "No source model.");
 }
 
 TEST(PolynomialPathFitter, noCoordinatesTable)
@@ -94,7 +94,7 @@ TEST(PolynomialPathFitter, noCoordinatesTable)
     opine::init();
     PolynomialPathFitter fitter;
     fitter.setModel(createHangingMuscleModel());
-    OPYN_THROWS_WITH_SUBSTR(fitter.run(), "No source table.");
+    OPINESIM_THROWS_WITH_SUBSTR(fitter.run(), "No source table.");
 }
 
 TEST(PolynomialPathFitter, missingMetadata)
@@ -103,7 +103,7 @@ TEST(PolynomialPathFitter, missingMetadata)
     PolynomialPathFitter fitter;
     fitter.setModel(createHangingMuscleModel());
     fitter.setCoordinateValues(createCoordinatesTable(true, false));
-    OPYN_THROWS_WITH_SUBSTR(fitter.run(), "Table does not have 'inDegrees' metadata.");
+    OPINESIM_THROWS_WITH_SUBSTR(fitter.run(), "Table does not have 'inDegrees' metadata.");
 }
 
 TEST(PolynomialPathFitter, missingCoordinateData)
@@ -112,7 +112,7 @@ TEST(PolynomialPathFitter, missingCoordinateData)
     PolynomialPathFitter fitter;
     fitter.setModel(createHangingMuscleModel());
     fitter.setCoordinateValues(createCoordinatesTable(false, true));
-    OPYN_THROWS_WITH_SUBSTR(fitter.run(), "Expected the coordinate values table to contain a column");
+    OPINESIM_THROWS_WITH_SUBSTR(fitter.run(), "Expected the coordinate values table to contain a column");
 }
 
 TEST(PolynomialPathFitter, numberOfThreads)
@@ -122,7 +122,7 @@ TEST(PolynomialPathFitter, numberOfThreads)
     fitter.setModel(createHangingMuscleModel());
     fitter.setCoordinateValues(createCoordinatesTable(true, true));
     fitter.setNumParallelThreads(-1);
-    OPYN_THROWS_WITH_SUBSTR(fitter.run(), "Expected 'num_parallel_threads' to be");
+    OPINESIM_THROWS_WITH_SUBSTR(fitter.run(), "Expected 'num_parallel_threads' to be");
 }
 
 TEST(PolynomialPathFitter, numberOfSamplesPerFrame)
@@ -132,7 +132,7 @@ TEST(PolynomialPathFitter, numberOfSamplesPerFrame)
     fitter.setModel(createHangingMuscleModel());
     fitter.setCoordinateValues(createCoordinatesTable(true, true));
     fitter.setNumSamplesPerFrame(-1);
-    OPYN_THROWS_WITH_SUBSTR(fitter.run(), "Expected 'num_samples_per_frame' to be a non-zero integer");
+    OPINESIM_THROWS_WITH_SUBSTR(fitter.run(), "Expected 'num_samples_per_frame' to be a non-zero integer");
 }
 
 TEST(PolynomialPathFitter, latinHypercubeAlgorithm)
@@ -142,7 +142,7 @@ TEST(PolynomialPathFitter, latinHypercubeAlgorithm)
     fitter.setModel(createHangingMuscleModel());
     fitter.setCoordinateValues(createCoordinatesTable(true, true));
     fitter.setLatinHypercubeAlgorithm("wrong");
-    OPYN_THROWS_WITH_SUBSTR(fitter.run(), "Property 'latin_hypercube_algorithm' has invalid value");
+    OPINESIM_THROWS_WITH_SUBSTR(fitter.run(), "Property 'latin_hypercube_algorithm' has invalid value");
 }
 
 TEST(PolynomialPathFitter, maximumPolynomialOrder)
@@ -152,5 +152,5 @@ TEST(PolynomialPathFitter, maximumPolynomialOrder)
     fitter.setModel(createHangingMuscleModel());
     fitter.setCoordinateValues(createCoordinatesTable(true, true));
     fitter.setMaximumPolynomialOrder(10);
-    OPYN_THROWS_WITH_SUBSTR(fitter.run(), "Expected 'maximum_polynomial_order' to be at most 9");
+    OPINESIM_THROWS_WITH_SUBSTR(fitter.run(), "Expected 'maximum_polynomial_order' to be at most 9");
 }

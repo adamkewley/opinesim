@@ -17,7 +17,7 @@ namespace opine
 }
 
 // this macro mostly exists for cross-compatibility with Catch2's `REQUIRE_THROWS_WITH`
-#define OPYN_THROWS_WITH_SUBSTR(statement, substr)                          \
+#define OPINESIM_THROWS_WITH_SUBSTR(statement, substr)                          \
   GTEST_AMBIGUOUS_ELSE_BLOCKER_                                             \
   if (::testing::internal::TrueWithString gtest_msg{}) {                    \
     bool gtest_caught_expected = false;                                     \
@@ -54,5 +54,5 @@ namespace opine
         : GTEST_FATAL_FAILURE_(gtest_msg.value.c_str())
 
 // stand-in for `CHECK(x == Approx(y))`
-#define OPYN_CATCH2_APPROX(lhs, rhs)                                 \
+#define OPINESIM_CATCH2_APPROX(lhs, rhs)                                    \
     ASSERT_NEAR(lhs, rhs, 100.0f*std::numeric_limits<float>::epsilon() * std::fabs(std::isinf(lhs) ? 0 : lhs))

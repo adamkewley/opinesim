@@ -60,7 +60,7 @@ TEST(ModelProcessor, Exceptions)
         ModelProcessor proc(Model{});
         proc.set_filepath("file.osim");
 
-        OPYN_THROWS_WITH_SUBSTR(proc.process(), "Expected either a Model object or a filepath");
+        OPINESIM_THROWS_WITH_SUBSTR(proc.process(), "Expected either a Model object or a filepath");
     }
 }
 
