@@ -25,7 +25,10 @@
 // INCLUDE
 //==============================================================================
 #include "SystemEnergyProbe.h"
+
 #include "Model.h"
+
+#include <SimTKcommon/internal/MeasureImplementation.h>
 
 using namespace std;
 using namespace SimTK;

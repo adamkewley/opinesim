@@ -50,6 +50,7 @@
 #include <catch2/catch_all.hpp>
 #include <libopinesim/opinesim_init.h>
 #include <libopinesim/tests/OpenSim/auxiliaryTestFunctions.h>
+#include <SimTKcommon/internal/MeasureImplementation.h>
 
 using namespace OpenSim;
 using namespace std;

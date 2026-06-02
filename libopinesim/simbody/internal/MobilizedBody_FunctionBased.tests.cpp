@@ -107,7 +107,7 @@ namespace
 
         // Set all the state variables to random values.
 
-        Random::Gaussian random;
+        Random::Gaussian random{0.0, 1.0, 1};
         int nq = state.getNQ()/2;
         for (int i = 0; i < nq; ++i)
             state.updQ()[i] = state.updQ()[i+nq] = random.getValue();

@@ -31,6 +31,9 @@
 #include <OpenSim/Simulation/Model/Muscle.h>
 
 #include <OpenSim/Common/Logger.h>
+
+#include <SimTKcommon/internal/MeasureImplementation.h>
+
 //#define DEBUG_METABOLICS
 
 using namespace std;

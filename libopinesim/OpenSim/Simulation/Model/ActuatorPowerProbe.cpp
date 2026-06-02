@@ -27,6 +27,8 @@
 #include <OpenSim/Common/Logger.h>
 #include <OpenSim/Simulation/Model/Model.h>
 
+#include <SimTKcommon/internal/MeasureImplementation.h>
+
 using namespace std;
 using namespace SimTK;
 using namespace OpenSim;

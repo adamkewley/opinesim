@@ -246,7 +246,7 @@ TEST(CollisionDetectionAlgorithm, EllipsoidEllipsoid)
     Vec3 radii2(1.0, 1.2, 1.4);
     Vec3 center1(0, -0.2, 0.5); // Major axes span the ranges [-0.8, 0.8], [-1.7, 1.3], [-1.6, 2.6]
     Vec3 center2(0.1, 0, 0.3); // Major axes span the ranges [-0.9, 1.1], [-1.2, 1.2], [-1.1, 1.7]
-    Random::Uniform random(0.0, 1.0);
+    Random::Uniform random(0.0, 1.0, 1);
     Body::Rigid body(MassProperties(1.0, Vec3(0), Inertia(1)));
     Body::Rigid body2(MassProperties(1.0, Vec3(0), Inertia(1)));
     ContactSetIndex setIndex = contacts.createContactSet();

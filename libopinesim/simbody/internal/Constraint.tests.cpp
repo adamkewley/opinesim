@@ -106,7 +106,7 @@ namespace
     void createState(MultibodySystem& system, State& state, const Vector& qOverride=Vector()) {
         system.realizeTopology();
         state = system.getDefaultState();
-        Random::Uniform random;
+        Random::Uniform random{0.0, 1.0, 1};
         for (int i = 0; i < state.getNY(); ++i)
             state.updY()[i] = random.getValue();
         if (qOverride.size())

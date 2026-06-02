@@ -66,11 +66,11 @@ static void addOctohedron(vector<Vec3>& vertices, vector<int>& faceIndices,
 }
 
 // From Peter Eastman's tri mesh tests.
-TEST(Geo, DISABLED_TriMeshBoundingSphere)
+TEST(Geo, TriMeshBoundingSphere)
 {
     // DISABLED because it depends on randomness, which can fail?
 
-    Random::Uniform random(0, 10);
+    Random::Uniform random(0, 10, 1);
     Real ratio=0, worst=0, best=Infinity;
     const int NTrials = 100;
 
@@ -126,10 +126,7 @@ TEST(Geo, DISABLED_TriMeshBoundingSphere)
 // the minimal spheres are never larger than Ritter spheres.
 TEST(Geo, DISABLED_randomPoints)
 {
-    // DISABLED because it depends on randomness and can fail when called out
-    // of order
-
-    Random::Uniform random(0, 1000);
+    Random::Uniform random(0, 1000, 1);
     Array_<Vec3> pts;
     Array_<fVec3> fpts;
     Real ratio=0, fratio=0, worst=0, fworst=0, best=Infinity, fbest=Infinity;
@@ -195,11 +192,11 @@ TEST(Geo, DISABLED_randomPoints)
     SimTK_TEST(fworst <= Real(1.3));
 }
 
-TEST(Geo, DISABLED_colinearPoints)
+TEST(Geo, colinearPoints)
 {
     // DISABLED because it is sequence dependent (FIXME)
 
-    Random::Uniform random(0, 1000);
+    Random::Uniform random(0, 1000, 1);
     Array_<Vec3> pts;
     Array_<fVec3> fpts;
     for (int trial=0; trial<1000; ++trial) {

@@ -20,6 +20,6 @@ Requires a typical C++ development stack (e.g. Visual Studio, CLion, cmake + gcc
 ```bash
 # Make sure to activate your C++ toolchain environment (e.g. call vcvars64.bat) before doing this
 
-cd third_party && cmake --workflow --preset OpineSim_third-party_Development && cd ..
-cmake --workflow --preset OpineSim_Development  # or, alternatively, open it in your IDE
+cd third_party && cmake --workflow --preset Development && cd ..
+cmake --workflow --preset Development  # or, alternatively, open it in your IDE
 ```

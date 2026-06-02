@@ -328,44 +328,44 @@ public:
     }
 
     // Random numbers
-    static Real randReal() {
-        static Random::Uniform rand(-1,1);
+    static Real randReal(int seed = 1) {
+        Random::Uniform rand(-1, 1, seed);
         return rand.getValue();
     }
-    static Complex randComplex() {return Complex(randReal(),randReal());}
-    static Conjugate randConjugate() {return Conjugate(randReal(),randReal());}
-    static float randFloat() {return (float)randReal();}
-    static double randDouble() {return (double)randReal();}
+    static Complex randComplex(int seed = 1) {return Complex(randReal(seed),randReal(seed+1));}
+    static Conjugate randConjugate(int seed = 1) {return Conjugate(randReal(seed),randReal(seed+1));}
+    static float randFloat(int seed = 1) {return (float)randReal(seed);}
+    static double randDouble(int seed = 1) {return (double)randReal(seed);}
 
-    template <int M> static Vec<M> randVec()
-    {   Vec<M> v; for (int i=0; i<M; ++i) v[i]=randReal(); return v;}
-    template <int N> static Row<N> randRow() {return ~randVec<N>();}
-    template <int M, int N> static Mat<M,N> randMat()
-    {   Mat<M,N> m; for (int j=0; j<N; ++j) m(j)=randVec<M>(); return m;}
-    template <int N> static SymMat<N> randSymMat()
-    {   SymMat<N> s; s.updAsVec() = randVec<N*(N+1)/2>(); return s; }
+    template <int M> static Vec<M> randVec(int seed = 1)
+    {   Vec<M> v; for (int i=0; i<M; ++i) v[i]=randReal(seed+i); return v;}
+    template <int N> static Row<N> randRow(int seed = 1) {return ~randVec<N>(seed);}
+    template <int M, int N> static Mat<M,N> randMat(int seed = 1)
+    {   Mat<M,N> m; for (int j=0; j<N; ++j) m(j)=randVec<M>(seed+j); return m;}
+    template <int N> static SymMat<N> randSymMat(int seed = 1)
+    {   SymMat<N> s; s.updAsVec() = randVec<N*(N+1)/2>(seed); return s; }
 
-    static Vector randVector(int m)
-    {   Vector v(m); for (int i=0; i<m; ++i) v[i]=randReal(); return v;}
-    static Matrix randMatrix(int m, int n)
-    {   Matrix M(m,n); for (int j=0; j<n; ++j) M(j)=randVector(m); return M;}
+    static Vector randVector(int m, int seed = 1)
+    {   Vector v(m); for (int i=0; i<m; ++i) v[i]=randReal(seed + i); return v;}
+    static Matrix randMatrix(int m, int n, int seed = 1)
+    {   Matrix M(m,n); for (int j=0; j<n; ++j) M(j)=randVector(m, seed + j); return M;}
 
-    static Vec3 randVec3() {return randVec<3>();}
-    static Mat33 randMat33() {return randMat<3,3>();}
-    static SymMat33 randSymMat33() {return randSymMat<3>();}
-    static SpatialVec randSpatialVec() {
-        return SpatialVec(randVec3(), randVec3());
+    static Vec3 randVec3(int seed = 1) {return randVec<3>(seed);}
+    static Mat33 randMat33(int seed = 1) {return randMat<3,3>(seed);}
+    static SymMat33 randSymMat33(int seed = 1) {return randSymMat<3>(seed);}
+    static SpatialVec randSpatialVec(int seed = 1) {
+        return SpatialVec(randVec3(seed), randVec3(seed + 1));
     }
-    static SpatialMat randSpatialMat() {
-        return SpatialMat(randMat33(), randMat33(),
-                          randMat33(), randMat33());
+    static SpatialMat randSpatialMat(int seed = 1) {
+        return SpatialMat(randMat33(seed+0), randMat33(seed+1),
+                          randMat33(seed+2), randMat33(seed+3));
     }
-    static Rotation randRotation() {
+    static Rotation randRotation(int seed = 1) {
         // Generate random angle and random axis to rotate around.
-        return Rotation((Pi/2)*randReal(), randVec3());
+        return Rotation((Pi/2)*randReal(seed), randVec3(seed+1));
     }
-    static Transform randTransform() {
-        return Transform(randRotation(), randVec3());
+    static Transform randTransform(int seed = 1) {
+        return Transform(randRotation(seed), randVec3(seed+1));
     }
 private:
     const double startCpuTime;

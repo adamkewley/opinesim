@@ -95,7 +95,7 @@ TEST(ContactGeometry, HalfSpace_works)
 
     // Test finding the nearest point.
 
-    Random::Gaussian random(0, 3);
+    Random::Gaussian random(0, 3, 1);
     for (int i = 0; i < 100; i++) {
         Vec3 pos(random.getValue(), random.getValue(), random.getValue());
         bool inside;
@@ -137,7 +137,7 @@ TEST(ContactGeometry, Cylinder_works)
 
     // Test finding the nearest point.
 
-    Random::Gaussian random(0, 3);
+    Random::Gaussian random(0, 3, 1);
     for (int i = 0; i < 100; i++) {
         Vec3 pos(random.getValue(), random.getValue(), random.getValue());
         Vec3 projpos(pos);
@@ -183,7 +183,7 @@ TEST(ContactGeometry, Sphere_works)
 
     // Test finding the nearest point.
 
-    Random::Gaussian random(0, 3);
+    Random::Gaussian random(0, 3, 1);
     for (int i = 0; i < 100; i++) {
         Vec3 pos(random.getValue(), random.getValue(), random.getValue());
         bool inside;
@@ -223,7 +223,7 @@ TEST(ContactGeometry, Ellipsoid_works)
 
     // Test finding the nearest point.
 
-    Random::Gaussian random(0, 2);
+    Random::Gaussian random(0, 2, 1);
     for (int i = 0; i < 100; i++) {
         Vec3 pos(random.getValue(), random.getValue(), random.getValue());
         bool inside;
@@ -331,7 +331,7 @@ namespace
     void testSurfaceGradient(const ContactGeometry& geom) {
 
         // setup random test points
-        Random::Gaussian random(0, r);
+        Random::Gaussian random(0, r, 1);
         for (int i = 0; i < 100; i++) {
             Vec3 pt(random.getValue(), random.getValue(), random.getValue());
             compareAnalyticalAndNumericGradient(geom, pt);
@@ -355,7 +355,7 @@ namespace
     void testSurfaceHessian(const ContactGeometry& geom) {
 
         // setup random test points
-        Random::Gaussian random(0, r);
+        Random::Gaussian random(0, r, 1);
         for (int i = 0; i < 100; i++) {
             Vec3 pt(random.getValue(), random.getValue(), random.getValue());
             compareAnalyticalAndNumericHessian(geom, pt);
@@ -397,10 +397,10 @@ namespace
         Real tPNoise = 0;
 
         Real len;
-        Random::Gaussian dlen(0, lengthNoise);
+        Random::Gaussian dlen(0, lengthNoise, 1);
 
         Vec3 tP(0);
-        Random::Gaussian dtP(0, tPNoise);
+        Random::Gaussian dtP(0, tPNoise, 1);
 
         UnitVec3 e_PQ(Q-P);
     //    cout << "P = " << P << ", Q = " << Q << endl;
@@ -437,7 +437,7 @@ namespace
         compareAnalyticalAndNumericGeodesic(geom,P,Q);
 
         // setup random test points
-        Random::Gaussian random(0, r);
+        Random::Gaussian random(0, r, 1);
         for (int i = 0; i < 100; i++) {
             Vec3 P(random.getValue(), random.getValue(), random.getValue());
             Vec3 Q(random.getValue(), random.getValue(), random.getValue());
@@ -465,7 +465,7 @@ namespace
         UnitVec3 normal;
         Vec3 pos(1,1,1);
 
-        Random::Gaussian random(0, r);
+        Random::Gaussian random(0, r, 1);
         for (int i = 0; i < 100; i++) {
             Vec3 pos(random.getValue(), random.getValue(), random.getValue());
             //        cout << i << ": pos=" << pos << endl;
@@ -483,14 +483,12 @@ namespace
 }
 }
 
-// DISABLED_ because it appears to be test-sequence-dependent
-TEST(ContactGeometry, DISABLED_Sphere_projectDownhillToNearestPoint)
+TEST(ContactGeometry, Sphere_projectDownhillToNearestPoint)
 {
     testProjectDownhillToNearestPoint(ContactGeometry::Sphere(r), r);
 }
 
-// DISABLED_ because it appears to be test-sequence-dependent
-TEST(ContactGeometry, DISABLED_Cylinder_projectDownhillToNearestPoint)
+TEST(ContactGeometry, Cylinder_projectDownhillToNearestPoint)
 {
     testProjectDownhillToNearestPoint(ContactGeometry::Ellipsoid(Vec3(1.5, 2.2, 3.1)), r);
 }

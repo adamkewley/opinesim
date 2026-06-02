@@ -107,7 +107,7 @@ namespace
             MobilizedBody* lastBody = &matter.Ground();
             MobilizedBody* lastMainChainBody = &matter.Ground();
             vector<MobilizedBody*> bodies;
-            Random::Uniform random(0.0, 1.0);
+            Random::Uniform random(0.0, 1.0, 1);
             random.setSeed(iter);
 
             for (int i = 0; i < NUM_BODIES; ++i) {
@@ -191,7 +191,7 @@ namespace
 
             // Now add random noise to the target locations, and see if it can still fit decently.
 
-            Random::Gaussian gaussian(0.0, 0.15);
+            Random::Gaussian gaussian(0.0, 0.15, 1);
             for (int i = 0; i < (int) targetLocations.size(); ++i) {
                 for (int j = 0; j < (int) targetLocations[i].size(); ++j) {
                     targetLocations[i][j] += Vec3(gaussian.getValue(), gaussian.getValue(), gaussian.getValue());

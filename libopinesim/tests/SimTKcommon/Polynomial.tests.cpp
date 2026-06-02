@@ -89,7 +89,7 @@ namespace
      */
 
     void testQuadraticRealRoots(Vec2 roots) {
-        static Random::Gaussian random(0.0, 100.0);
+        Random::Gaussian random(0.0, 100.0, 1);
         Vec3 coeff(1.0, -roots[0]-roots[1], roots[0]*roots[1]);
         coeff *= random.getValue();
         testQuadratic(coeff, Vec<2,Complex>(roots[0], roots[1]));
@@ -100,7 +100,7 @@ namespace
      */
 
     void testQuadraticConjugateRoots(Complex root) {
-        static Random::Gaussian random(0.0, 1000.0);
+        Random::Gaussian random(0.0, 1000.0, 1);
         Vec3 coeff(1.0, -2.0*root.real(), norm(root));
         coeff *= random.getValue();
         testQuadratic(coeff, Vec<2,Complex>(root, conj(root)));
@@ -111,7 +111,7 @@ namespace
      */
 
     void testQuadraticComplexRoots(Vec<2,Complex>roots) {
-        static Random::Gaussian random(0.0, 100.0);
+        Random::Gaussian random(0.0, 100.0, 1);
         Vec<3,Complex> coeff(1.0, -roots[0]-roots[1], roots[0]*roots[1]);
         coeff *= Complex(random.getValue(), random.getValue());
         testQuadratic(coeff, roots);
@@ -158,7 +158,7 @@ namespace
      */
 
     void testCubicRealRoots(Vec3 roots) {
-        static Random::Gaussian random(0.0, 100.0);
+        Random::Gaussian random(0.0, 100.0, 1);
         Vec4 coeff(1.0, -roots[0]-roots[1]-roots[2], roots[0]*roots[1]+roots[1]*roots[2]+roots[2]*roots[0], -roots[0]*roots[1]*roots[2]);
         coeff *= random.getValue();
         testCubic(coeff, Vec<3,Complex>(roots[0], roots[1], roots[2]));
@@ -169,7 +169,7 @@ namespace
      */
 
     void testCubicConjugateRoots(Complex root1, Real root2) {
-        static Random::Gaussian random(0.0, 1000.0);
+        Random::Gaussian random(0.0, 1000.0, 1);
         Vec4 coeff(1.0, -2.0*root1.real()-root2, norm(root1)+2.0*root1.real()*root2,-norm(root1)*root2);
         coeff *= random.getValue();
         testCubic(coeff, Vec<3,Complex>(root1, conj(root1), root2));
@@ -180,7 +180,7 @@ namespace
      */
 
     void testCubicComplexRoots(Vec<3,Complex> roots) {
-        static Random::Gaussian random(0.0, 100.0);
+        Random::Gaussian random(0.0, 100.0, 1);
         Vec<4,Complex> coeff(1.0, -roots[0]-roots[1]-roots[2], roots[0]*roots[1]+roots[1]*roots[2]+roots[2]*roots[0], -roots[0]*roots[1]*roots[2]);
         coeff *= random.getValue();
         testCubic(coeff, Vec<3,Complex>(roots[0], roots[1], roots[2]));
@@ -294,7 +294,7 @@ TEST(Polynomial, SolveCubic)
 
     // Try cases with a single, repeated real root.
 
-    static Random::Gaussian random(0.0, 100.0);
+    Random::Gaussian random(0.0, 100.0, 1);
     for (int i = 0; i < 1000; ++i) {
         Real root = random.getValue();
         testCubicRealRoots(Vec3(root, root, root));
@@ -343,8 +343,8 @@ TEST(Polynomial, SolveCubic)
  */
 TEST(Polynomial, SolveArbitrary)
 {
-    static Random::Uniform uniform(2.0, 7.0);
-    static Random::Gaussian random(0.0, 100.0);
+    Random::Uniform uniform(2.0, 7.0, 1);
+    Random::Gaussian random(0.0, 100.0, 1);
 
     // Test random polynomials of various degrees with real coefficients.
 

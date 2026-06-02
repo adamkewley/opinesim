@@ -2,7 +2,7 @@
     "version": 6,
     "configurePresets": [
         {
-            "name": "OpineSim_third-party_Development",
+            "name": "Development",
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/../build/third_party/Development",
             "cacheVariables": {
@@ -11,7 +11,7 @@
             }
         },
         {
-            "name": "OpineSim_third-party_ErrorCheck",
+            "name": "ErrorCheck",
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/../build/third_party/ErrorCheck",
             "cacheVariables": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "name": "OpineSim_third-party_RelWithDebInfo",
+            "name": "RelWithDebInfo",
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/../build/third_party/RelWithDebInfo",
             "cacheVariables": {
@@ -31,7 +31,7 @@
             }
         },
         {
-            "name": "OpineSim_third-party_Release",
+            "name": "Release",
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/../build/third_party/Release",
             "cacheVariables": {
@@ -40,8 +40,8 @@
             }
         },
         {
-            "name": "OpineSim_third-party_Release-MacOS-amd64",
-            "inherits": "OpineSim_third-party_Release",
+            "name": "Release-MacOS-amd64",
+            "inherits": "Release",
             "generator": "Ninja",
             "cacheVariables": {
                 "CMAKE_OSX_ARCHITECTURES": "amd64",
@@ -50,8 +50,8 @@
             }
         },
         {
-            "name": "OpineSim_third-party_Release-MacOS-arm64",
-            "inherits": "OpineSim_third-party_Release",
+            "name": "Release-MacOS-arm64",
+            "inherits": "Release",
             "generator": "Ninja",
             "cacheVariables": {
                 "CMAKE_OSX_ARCHITECTURES": "arm64",
@@ -62,71 +62,71 @@
     ],
     "buildPresets": [
         {
-            "name": "OpineSim_third-party_Development",
-            "configurePreset": "OpineSim_third-party_Development"
+            "name": "Development",
+            "configurePreset": "Development"
         },
         {
-            "name": "OpineSim_third-party_ErrorCheck",
-            "configurePreset": "OpineSim_third-party_ErrorCheck"
+            "name": "ErrorCheck",
+            "configurePreset": "ErrorCheck"
         },
         {
-            "name": "OpineSim_third-party_RelWithDebInfo",
-            "configurePreset": "OpineSim_third-party_RelWithDebInfo"
+            "name": "RelWithDebInfo",
+            "configurePreset": "RelWithDebInfo"
         },
         {
-            "name": "OpineSim_third-party_Release",
-            "configurePreset": "OpineSim_third-party_Release"
+            "name": "Release",
+            "configurePreset": "Release"
         },
         {
-            "name": "OpineSim_third-party_Release-MacOS-amd64",
-            "configurePreset": "OpineSim_third-party_Release-MacOS-amd64"
+            "name": "Release-MacOS-amd64",
+            "configurePreset": "Release-MacOS-amd64"
         },
         {
-            "name": "OpineSim_third-party_Release-MacOS-arm64",
-            "configurePreset": "OpineSim_third-party_Release-MacOS-arm64"
+            "name": "Release-MacOS-arm64",
+            "configurePreset": "Release-MacOS-arm64"
         }
     ],
     "workflowPresets": [
         {
-            "name": "OpineSim_third-party_Development",
+            "name": "Development",
             "steps": [
-                { "type": "configure", "name": "OpineSim_third-party_Development" },
-                { "type": "build",     "name": "OpineSim_third-party_Development" }
+                { "type": "configure", "name": "Development" },
+                { "type": "build",     "name": "Development" }
             ]
         },
         {
-            "name": "OpineSim_third-party_ErrorCheck",
+            "name": "ErrorCheck",
             "steps": [
-                { "type": "configure", "name": "OpineSim_third-party_ErrorCheck" },
-                { "type": "build",     "name": "OpineSim_third-party_ErrorCheck" }
+                { "type": "configure", "name": "ErrorCheck" },
+                { "type": "build",     "name": "ErrorCheck" }
             ]
         },
         {
-            "name": "OpineSim_third-party_RelWithDebInfo",
+            "name": "RelWithDebInfo",
             "steps": [
-                { "type": "configure", "name": "OpineSim_third-party_RelWithDebInfo" },
-                { "type": "build",     "name": "OpineSim_third-party_RelWithDebInfo" }
+                { "type": "configure", "name": "RelWithDebInfo" },
+                { "type": "build",     "name": "RelWithDebInfo" }
             ]
         },
         {
-            "name": "OpineSim_third-party_Release",
+            "name": "Release",
             "steps": [
-                { "type": "configure", "name": "OpineSim_third-party_Release" },
-                { "type": "build",     "name": "OpineSim_third-party_Release" }
+                { "type": "configure", "name": "Release" },
+                { "type": "build",     "name": "Release" }
             ]
         },
         {
-            "name": "OpineSim_third-party_Release-MacOS-amd64",
+            "name": "Release-MacOS-amd64",
             "steps": [
-                { "type": "configure", "name": "OpineSim_third-party_Release-MacOS-amd64" },
-                { "type": "build",     "name": "OpineSim_third-party_Release-MacOS-amd64" }
+                { "type": "configure", "name": "Release-MacOS-amd64" },
+                { "type": "build",     "name": "Release-MacOS-amd64" }
             ]
         },
         {
-            "name": "OpineSim_third-party_Release-MacOS-arm64",
+            "name": "Release-MacOS-arm64",
             "steps": [
-                { "type": "configure", "name": "OpineSim_third-party_Release-MacOS-arm64" },
-                { "type": "build",     "name": "OpineSim_third-party_Release-MacOS-arm64" }
+                { "type": "configure", "name": "Release-MacOS-arm64" },
+                { "type": "build",     "name": "Release-MacOS-arm64" }
             ]
         }
     ]

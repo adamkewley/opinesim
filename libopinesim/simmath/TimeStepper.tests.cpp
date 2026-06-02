@@ -41,8 +41,8 @@ namespace
 {
     class ZeroVelocityHandler : public TriggeredEventHandler {
     public:
-        static int eventCount;
-        static Real lastEventTime;
+        mutable int eventCount = 0;
+        mutable Real lastEventTime = 0.0;
         ZeroVelocityHandler(PendulumSystem& pendulum) : TriggeredEventHandler(Stage::Velocity), pendulum(pendulum) {
             getTriggerInfo().setTriggerOnFallingSignTransition(false);
         }
@@ -68,8 +68,8 @@ namespace
 
     class PeriodicHandler : public ScheduledEventHandler {
     public:
-        static int eventCount;
-        static Real lastEventTime;
+        mutable int eventCount = 0;
+        mutable Real lastEventTime = 0.0;
         Real getNextEventTime(const State&, bool includeCurrentTime) const override {
             return lastEventTime+1.5;
         }
@@ -85,8 +85,8 @@ namespace
 
     class ZeroPositionReporter : public TriggeredEventReporter {
     public:
-        static int eventCount;
-        static Real lastEventTime;
+        mutable int eventCount = 0;
+        mutable Real lastEventTime = 0.0;
         ZeroPositionReporter(PendulumSystem& pendulum) : TriggeredEventReporter(Stage::Velocity), pendulum(pendulum) {
         }
         Real getValue(const State& state) const override {
@@ -108,8 +108,8 @@ namespace
 
     class PeriodicReporter : public ScheduledEventReporter {
     public:
-        static int eventCount;
-        static Real lastEventTime;
+        mutable int eventCount = 0;
+        mutable Real lastEventTime = 0.5;
         Real getNextEventTime(const State&, bool includeCurrentTime) const override {
             return lastEventTime*2;
         }
@@ -122,24 +122,19 @@ namespace
             lastEventTime = state.getTime();
         }
     };
-
-    int ZeroVelocityHandler::eventCount = 0;
-    Real ZeroVelocityHandler::lastEventTime = 0.0;
-    int PeriodicHandler::eventCount = 0;
-    Real PeriodicHandler::lastEventTime = 0.0;
-    int ZeroPositionReporter::eventCount = 0;
-    Real ZeroPositionReporter::lastEventTime = 0.0;
-    int PeriodicReporter::eventCount = 0;
-    Real PeriodicReporter::lastEventTime = 0.5;
 }
 
 TEST(TimeStepper, works)
 {
     PendulumSystem sys;
-    sys.addEventHandler(new ZeroVelocityHandler(sys));
-    sys.addEventHandler(new PeriodicHandler());
-    sys.addEventReporter(new ZeroPositionReporter(sys));
-    sys.addEventReporter(new PeriodicReporter());
+    ZeroVelocityHandler* zeroVelocityHandler = new ZeroVelocityHandler{sys};
+    sys.addEventHandler(zeroVelocityHandler);
+    PeriodicHandler* periodicHandler = new PeriodicHandler{};
+    sys.addEventHandler(periodicHandler);
+    ZeroPositionReporter* zeroPositionReporter = new ZeroPositionReporter{sys};
+    sys.addEventReporter(zeroPositionReporter);
+    PeriodicReporter* periodicReporter = new PeriodicReporter{};
+    sys.addEventReporter(periodicReporter);
     sys.realizeTopology();
 
     RungeKuttaMersonIntegrator integ(sys);
@@ -170,8 +165,8 @@ TEST(TimeStepper, works)
     ts.stepTo(50.0);
     ASSERT(ts.getTime() == tFinal);
     ASSERT(integ.getTerminationReason() == Integrator::ReachedFinalTime);
-    ASSERT(ZeroVelocityHandler::eventCount >= 10);
-    ASSERT(PeriodicHandler::eventCount == (int) (ts.getTime()/1.5));
-    ASSERT(ZeroPositionReporter::eventCount > 10);
-    ASSERT(PeriodicReporter::eventCount == (int) (std::log(ts.getTime())/std::log(2.0))+1);
+    ASSERT(zeroVelocityHandler->eventCount >= 10);
+    ASSERT(periodicHandler->eventCount == (int) (ts.getTime()/1.5));
+    ASSERT(zeroPositionReporter->eventCount > 10);
+    ASSERT(periodicReporter->eventCount == (int) (std::log(ts.getTime())/std::log(2.0))+1);
 }

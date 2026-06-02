@@ -90,7 +90,7 @@ TEST(SplineFitter, works)
 {
     Real stddev = 0.5;
     int n = 100;
-    Random::Gaussian random(0.0, stddev);
+    Random::Gaussian random(0.0, stddev, 1);
     Vector x(n);
     Vector_<Vec3> truey(n);
     Vector_<Vec3> y(n);
