@@ -4,7 +4,11 @@
 
 > [!CAUTION]
 > This isn't currently intended for public or production use. It's just something that
-> I'm hacking away on. Read/use it at your own risk, and don't expect stability of support.
+> I spent a few weeks occasionally hacking away on. Read/use it at your own risk, and
+> don't expect stability of support.
+>
+> The intention of this repo is to demonstrate some ideas about code organization that
+> could be upstreamed into Simbody/OpenSim (if I get time).
 
 `opinesim` is an unsupported, opinionated refactor of [simbody](https://github.com/simbody/simbody)
 and [opensim-core](https://github.com/opensim-org/opensim-core) that strives to maintain backwards
